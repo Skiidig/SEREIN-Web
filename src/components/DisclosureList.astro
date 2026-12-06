@@ -1,0 +1,36 @@
+---
+import { SEREIN_CONFIG } from '../config/serein.config';
+
+interface Props {
+  /** Disclosure keys to render. Defaults to the pricing and inquiry set. */
+  keys?: ReadonlyArray<keyof typeof SEREIN_CONFIG.disclosures>;
+  heading?: string;
+  /** Id applied to the heading; the section's accessible name references it. */
+  headingId?: string;
+}
+
+const {
+  keys = [
+    'illustrativePricing',
+    'noReservation',
+    'noAvailability',
+    'taxesNotIncluded',
+    'preferencesIllustrative',
+    'noPersonalInformation',
+  ],
+  heading,
+  headingId = 'disclosures-heading',
+} = Astro.props;
+
+const items = keys.map((key) => ({ key, text: SEREIN_CONFIG.disclosures[key] }));
+---
+
+{
+  heading && <h2 id={headingId}>{heading}</h2>
+}
+
+<ul class="disclosures">
+  {items.map((item) => (
+    <li data-disclosure={item.key}>{item.text}</li>
+  ))}
+</ul>

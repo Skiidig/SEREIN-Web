@@ -1,0 +1,88 @@
+---
+import { getImage } from 'astro:assets';
+import socialPhoto from '../assets/images/ser-img-009-material-light.jpg';
+import { SEREIN_CONFIG } from '../config/serein.config';
+import SiteHeader from '../components/SiteHeader.astro';
+import SiteFooter from '../components/SiteFooter.astro';
+import '../styles/serein.css';
+
+interface Props {
+  title: string;
+  /** Verbatim document title used in place of the title/brand pairing. */
+  metaTitle?: string;
+  description: string;
+  /** Transparent header drawn over a full-bleed arrival photograph. */
+  overlayHeader?: boolean;
+  /** Compact three-part header used by the stay planner. */
+  compactHeader?: boolean;
+  /** Thin closing bar used by the stay planner. */
+  compactFooter?: boolean;
+}
+
+const {
+  title,
+  metaTitle,
+  description,
+  overlayHeader = false,
+  compactHeader = false,
+  compactFooter = false,
+} = Astro.props;
+const brand = SEREIN_CONFIG.brand;
+const fullTitle = metaTitle ?? `${title} — ${brand.displayName}`;
+const canonicalUrl = new URL(Astro.url.pathname.replace(/\/$/, '') || '/', Astro.site);
+const socialImage = await getImage({ src: socialPhoto, width: 1200, height: 630, fit: 'cover', format: 'jpeg' });
+const socialImageUrl = new URL(socialImage.src, canonicalUrl.origin);
+---
+
+<!doctype html>
+<html lang={brand.language}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <meta name="theme-color" content="#F4F1EA" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="canonical" href={canonicalUrl} />
+    <!-- Indexing requires separate owner authorization. -->
+    <meta name="robots" content="noindex, nofollow" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content={brand.displayName} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:image" content={socialImageUrl} />
+    <meta property="og:image:alt" content="Tree shadows on a sunlit wall, photographed by Dominic Kurniawan Suryaputra." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+
+    <!-- Only the two faces used in the first viewport are preloaded. -->
+    <link
+      rel="preload"
+      href="/fonts/cormorant-garamond-latin.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
+    <link rel="preload" href="/fonts/lato-400-latin.woff2" as="font" type="font/woff2" crossorigin />
+
+    <script is:inline>
+      // Marks the enhanced state before first paint. It only gates the
+      // navigation's entrance transition; no content is hidden without it.
+      document.documentElement.classList.add('js');
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content" tabindex="0">Skip to main content</a>
+    <SiteHeader currentPath={Astro.url.pathname} overlay={overlayHeader} compact={compactHeader} />
+    <main id="main-content" class={overlayHeader ? undefined : 'main--offset'} tabindex="-1">
+      <slot />
+    </main>
+    <SiteFooter compact={compactFooter} />
+    <script>
+      import '../scripts/motion';
+    </script>
+  </body>
+</html>

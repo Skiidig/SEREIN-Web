@@ -1,0 +1,293 @@
+/* ==========================================================================
+   SEREIN — accommodation detail template
+   --------------------------------------------------------------------------
+   SER-VIS-003-F2. Visual target: docs/design-reference/serein_garden_suite.html.
+
+   Hero (linen) -> room story (linen) -> stay detail (stone) -> compact dark
+   footer. Square corners, hairline rules, Cormorant display over Lato copy.
+   ========================================================================== */
+
+/* ---- Hero --------------------------------------------------------------- */
+
+.stay-hero {
+  padding-block: clamp(36px, 4.8vw, 72px);
+  background: var(--linen);
+}
+
+.stay-hero__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .stay-hero__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .stay-hero__copy {
+    grid-column: 1 / span 5;
+  }
+
+  .stay-hero__media {
+    grid-column: 6 / span 7;
+  }
+}
+
+.stay-hero__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(14px, 1.8vw, 22px);
+  min-width: 0;
+  max-width: 36rem;
+}
+
+.stay-hero__copy .label {
+  margin-bottom: 0;
+}
+
+.stay-hero__title {
+  max-width: 12ch;
+  font-size: clamp(2.75rem, 2.1rem + 2.8vw, 3.75rem);
+  font-weight: 300;
+  line-height: 0.96;
+  letter-spacing: -0.025em;
+}
+
+.stay-hero__positioning {
+  max-width: 36ch;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--warm-grey);
+}
+
+.stay-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 14px 20px;
+  width: 100%;
+  margin: 0;
+  padding-block: 16px;
+  border-top: 1px solid var(--hairline);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.stay-meta dt {
+  margin-bottom: 4px;
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+}
+
+.stay-meta dd {
+  margin: 0;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: var(--charcoal);
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 640px) {
+  .stay-meta {
+    grid-template-columns: 0.8fr 0.7fr 1.6fr;
+  }
+}
+
+.stay-meta__amount {
+  display: block;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Focus rings must contrast with the surface *behind* the control. */
+.stay-hero .button:focus-visible {
+  outline-color: var(--canopy);
+  box-shadow: 0 0 0 4px var(--linen);
+}
+
+.stay-continue .button:focus-visible {
+  outline-color: var(--linen);
+  box-shadow: 0 0 0 4px var(--canopy);
+}
+
+.stay-meta__qualifier {
+  display: block;
+  font-size: 0.6875rem;
+  line-height: 1.5;
+  color: var(--warm-grey);
+}
+
+.stay-hero__media {
+  min-width: 0;
+}
+
+.stay-hero__media .media__frame {
+  aspect-ratio: 16 / 10;
+}
+
+/* ---- Room story --------------------------------------------------------- */
+
+.stay-story {
+  padding-block: clamp(56px, 6.4vw, 96px);
+  background: var(--linen);
+  border-top: 1px solid var(--hairline);
+}
+
+.stay-story__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 56px);
+  align-items: center;
+}
+
+@media (min-width: 960px) {
+  .stay-story__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+  }
+
+  .stay-story__copy {
+    grid-column: 1 / span 5;
+  }
+
+  .stay-story__media {
+    grid-column: 7 / span 6;
+  }
+}
+
+.stay-story__copy {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(14px, 1.8vw, 20px);
+  min-width: 0;
+}
+
+.stay-story__copy .label {
+  margin-bottom: 0;
+}
+
+.stay-story__title {
+  max-width: 15ch;
+  font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
+  line-height: 1.08;
+}
+
+.stay-story__media {
+  min-width: 0;
+}
+
+.stay-story__media .media__frame {
+  aspect-ratio: 4 / 3;
+}
+
+/* ---- Stay detail -------------------------------------------------------- */
+
+.stay-detail {
+  padding-block: clamp(56px, 6.4vw, 96px);
+  background: var(--stone);
+  border-top: 1px solid var(--hairline);
+}
+
+.stay-detail__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-lg);
+  align-items: start;
+}
+
+@media (min-width: 960px) {
+  .stay-detail__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 64px);
+  }
+
+  .stay-detail__col--amenities {
+    grid-column: 1 / span 5;
+  }
+
+  .stay-detail__col--policy {
+    grid-column: 7 / span 6;
+  }
+}
+
+.stay-detail__col {
+  min-width: 0;
+}
+
+.stay-detail__title {
+  font-size: var(--step-2);
+  line-height: 1.08;
+}
+
+.amenities,
+.policy-list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.875rem;
+}
+
+.amenities li {
+  margin: 0;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--hairline);
+  line-height: 1.55;
+  color: var(--warm-grey);
+}
+
+.policy-list > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--hairline);
+  line-height: 1.55;
+}
+
+.policy-list dt {
+  color: var(--warm-grey);
+}
+
+.policy-list dd {
+  margin: 0;
+  color: var(--charcoal);
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+
+.stay-detail__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  margin-top: clamp(36px, 4.5vw, 56px);
+  padding-top: 20px;
+  border-top: 1px solid var(--hairline);
+}
+
+.stay-detail__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 24px;
+}
+
+.stay-detail__disclosure {
+  font-size: var(--step--2);
+  line-height: 1.6;
+  color: var(--warm-grey);
+}
+
+/* ---- Small-viewport text guard ----------------------------------------- */
+
+@media (max-width: 640px) {
+  .stay-hero__title {
+    font-size: min(clamp(2.75rem, 2.1rem + 2.8vw, 4.25rem), calc(1.05rem + 8.2vw));
+  }
+}

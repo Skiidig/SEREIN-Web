@@ -1,0 +1,99 @@
+/* ==========================================================================
+   SEREIN — design tokens
+   --------------------------------------------------------------------------
+   SER-VIS-003A. The owner-selected Nocturne Sanctuary palette and type
+   pairing supersede the earlier colour choices (SER-CS-001 §3) as a visual
+   amendment; product, privacy and pricing rules are unchanged.
+
+   Linen is the page. Stone separates one editorial movement from the next.
+   Canopy is the pause: arrival, material band, closing action, footer.
+   Hairlines carry structure; nothing is rounded, raised or shadowed.
+   ========================================================================== */
+
+:root {
+  /* Palette — owner reference tokens. */
+  --linen: #f4f1ea;
+  --stone: #eae4d8;
+  --canopy: #1c2621;
+  --charcoal: #1e201e;
+  --warm-grey: #636059;
+  --canopy-muted: #b5bdb7;
+  --hairline: #d5cfc3;
+  --canopy-hairline: #323e38;
+
+  /* Semantic aliases. */
+  --paper: var(--linen);
+  --paper-alt: var(--stone);
+  --ink: var(--charcoal);
+  --ink-soft: var(--warm-grey);
+  --ink-muted: var(--warm-grey);
+  --on-canopy: var(--linen);
+  --on-canopy-soft: var(--canopy-muted);
+  --rule: var(--hairline);
+  --rule-inverse: var(--canopy-hairline);
+  --danger: #8a3527;
+  --danger-bg: #f6ebe5;
+
+  /* Type. */
+  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-sans: 'Lato', 'Segoe UI', system-ui, -apple-system, sans-serif;
+
+  --step--2: 0.75rem; /* 12px section labels, nav, buttons (reference text-xs) */
+  --step--1: 0.75rem; /* 12px captions, notes, supporting links */
+  --step-0: clamp(0.9375rem, 0.92rem + 0.15vw, 1rem); /* body 15–16px */
+  --step-1: clamp(1.0625rem, 0.98rem + 0.34vw, 1.1875rem); /* lede */
+  --step-2: clamp(1.75rem, 1.5rem + 1vw, 2.25rem); /* h3 / suite name 36px */
+  --step-3: clamp(2.25rem, 1.7rem + 1.8vw, 3rem); /* h2 48px */
+  --step-4: clamp(3rem, 1.85rem + 3.78vw, 5.25rem); /* h1 / display 84px */
+  --step-5: clamp(3rem, 2.1rem + 4.4vw, 6rem); /* rare oversized display */
+
+  --measure: 62ch;
+  --measure-tight: 48ch;
+  --measure-lede: 44ch;
+
+  /* Structure. Bounded editorial width; the shell grows once on very wide
+     screens so the composition does not read as a narrow column at 3440px. */
+  --shell-max: 1280px;
+  --gutter: clamp(24px, 4.5vw, 80px);
+  --header-h: 76px;
+  /* Includes the notch / status-bar inset on standalone mobile browsers. */
+  --header-safe: calc(var(--header-h) + env(safe-area-inset-top, 0px));
+
+  /* Vertical rhythm. Reference bands are compact: 56–112px, not 150px. */
+  --band-y: clamp(56px, 6.4vw, 104px);
+  --band-y-tight: clamp(40px, 4.6vw, 72px);
+  --gap-lg: clamp(28px, 3.4vw, 56px);
+  --gap-md: clamp(20px, 2.2vw, 32px);
+  --gap-sm: 16px;
+  --rhythm-section: clamp(40px, 5vw, 72px);
+
+  /* Motion. Quiet, interruptible, never decorative. */
+  --ease-out: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-soft: cubic-bezier(0.33, 1, 0.68, 1);
+  --ease-luxury: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-ui: 180ms;
+  --dur-switch: 320ms;
+  --dur-reveal: 620ms;
+  --dur-arrival: 740ms;
+  --radius: 0px;
+}
+
+@media (min-width: 1800px) {
+  :root {
+    --shell-max: 1440px;
+    --gutter: clamp(64px, 5.6vw, 120px);
+  }
+}
+
+@media (min-width: 2200px) {
+  :root {
+    --shell-max: 1600px;
+    --gutter: clamp(96px, 4vw, 144px);
+  }
+}
+
+@media (max-width: 900px) {
+  :root {
+    --header-h: 64px;
+  }
+}

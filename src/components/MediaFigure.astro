@@ -1,0 +1,100 @@
+---
+/**
+ * A single approved image, delivered as static responsive derivatives.
+ *
+ * The intrinsic frame reserves space before the file loads (no layout shift),
+ * `sizes` describes the real slot in the layout, and only the priority image
+ * is eager, high-priority and preloaded. Everything else is lazy.
+ */
+import { Image, Picture } from 'astro:assets';
+import type { ImageSlotId } from '../config/serein.config';
+import { media } from '../lib/media';
+
+interface Props {
+  slot: ImageSlotId;
+  sizes: string;
+  widths?: readonly number[];
+  /** Marks the actual LCP image: eager, high priority, AVIF first. */
+  priority?: boolean;
+  /** Adds a visible credit line for licensed photography. */
+  credit?: boolean;
+  caption?: string;
+  class?: string;
+  frameClass?: string;
+  ratio?: string;
+  position?: string;
+  alt?: string;
+}
+
+const {
+  slot,
+  sizes,
+  widths = [480, 720, 960, 1280, 1600, 2000],
+  priority = false,
+  credit = false,
+  caption,
+  class: className,
+  frameClass,
+  ratio,
+  position,
+  alt,
+} = Astro.props;
+
+const entry = media(slot);
+const displayRatio = ratio ?? entry.ratio;
+const objectPosition = position ?? entry.focal;
+
+// Never ask Astro to upscale beyond the master's native width. The native
+// width is included when it is close to the largest requested slot; very
+// large licensed masters are not emitted at full resolution just because the
+// file happens to be bigger than any slot on the page.
+const capped = Array.from(new Set(widths.filter((width) => width < entry.src.width))).sort(
+  (a, b) => a - b,
+);
+const largest = capped.at(-1) ?? entry.src.width;
+const availableWidths =
+  entry.src.width <= largest * 1.35 ? Array.from(new Set([...capped, entry.src.width])) : capped;
+const fallbackWidth = availableWidths.at(-1) ?? entry.src.width;
+const fallbackHeight = Math.round((fallbackWidth * entry.src.height) / entry.src.width);
+
+const imageProps = {
+  src: entry.src,
+  alt: alt ?? entry.alt,
+  width: fallbackWidth,
+  height: fallbackHeight,
+  widths: availableWidths,
+  sizes,
+  quality: 82,
+  loading: priority ? ('eager' as const) : ('lazy' as const),
+  decoding: priority ? ('sync' as const) : ('async' as const),
+  fetchpriority: priority ? ('high' as const) : ('auto' as const),
+  style: `object-position: ${objectPosition};`,
+};
+---
+
+<figure class:list={['media', className]} data-media={slot}>
+  <div class:list={['media__frame', frameClass]} style={`--media-ratio: ${displayRatio};`}>
+    {
+      priority ? (
+        <Picture
+          {...imageProps}
+          formats={['avif', 'webp']}
+          fallbackFormat="webp"
+          pictureAttributes={{ class: 'media__picture' }}
+        />
+      ) : (
+        <Image {...imageProps} format="webp" />
+      )
+    }
+  </div>
+  {
+    (caption || (credit && entry.credit)) && (
+      <figcaption class="media__caption">
+        {caption}
+        {credit && entry.credit && (
+          <span class="media__credit">{caption ? `— ${entry.credit}` : entry.credit}</span>
+        )}
+      </figcaption>
+    )
+  }
+</figure>

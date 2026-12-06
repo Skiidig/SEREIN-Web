@@ -1,0 +1,770 @@
+/* ==========================================================================
+   SEREIN — homepage
+   --------------------------------------------------------------------------
+   SER-VIS-003C. One responsive composition translated from the owner's
+   Nocturne Sanctuary references: arrival, retreat, suite switcher, material
+   band, beyond & ritual, good to know. Palette, type and rhythm come from the
+   shared tokens; this file only composes them.
+   ========================================================================== */
+
+/* ---- 1. Arrival --------------------------------------------------------- */
+
+.arrival {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  min-height: min(88svh, 880px);
+  padding-block: calc(var(--header-safe) + clamp(24px, 5vh, 56px))
+    calc(clamp(48px, 7.5vh, 88px) + env(safe-area-inset-bottom));
+  overflow: hidden;
+  background: var(--canopy);
+  color: var(--linen);
+}
+
+.arrival__media {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.arrival__media .media__frame {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  aspect-ratio: auto;
+  background: var(--canopy);
+}
+
+.arrival__media .media__frame img {
+  height: 100%;
+  object-fit: cover;
+}
+
+/* The scrim pairs a localized bottom-left radial cushion behind the headline
+   and lede with a lighter vertical ramp (~20-30% lower overlay intensity
+   across the middle frame) so timber, limestone and foliage retain their
+   natural warmth while preserving WCAG contrast on every viewport. */
+.arrival__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    radial-gradient(
+      95% 75% at 14% 92%,
+      color-mix(in srgb, var(--canopy) 52%, transparent) 0%,
+      color-mix(in srgb, var(--canopy) 30%, transparent) 44%,
+      transparent 74%
+    ),
+    linear-gradient(
+      180deg,
+      color-mix(in srgb, var(--canopy) 74%, transparent) 0%,
+      color-mix(in srgb, var(--canopy) 58%, transparent) 10%,
+      color-mix(in srgb, var(--canopy) 28%, transparent) 22%,
+      color-mix(in srgb, var(--canopy) 14%, transparent) 38%,
+      color-mix(in srgb, var(--canopy) 22%, transparent) 58%,
+      color-mix(in srgb, var(--canopy) 52%, transparent) 80%,
+      color-mix(in srgb, var(--canopy) 66%, transparent) 100%
+    );
+}
+
+.arrival__inner {
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+.arrival__copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(16px, 2.2vw, 26px);
+  min-width: 0;
+}
+
+.arrival__title {
+  max-width: 24ch;
+  color: var(--linen);
+}
+
+.arrival__title,
+.arrival__lede {
+  /* Maintain legibility over individual sunlit patches without tinting the photograph. */
+  text-shadow: 0 1px 3px var(--canopy), 0 0 9px color-mix(in srgb, var(--canopy) 85%, transparent);
+}
+
+.arrival__lede {
+  max-width: 46ch;
+  font-size: var(--step-0);
+  line-height: 1.7;
+  color: var(--linen);
+}
+
+/* At ultrawide the arrival photograph is the set, so the type is allowed to
+   grow with it instead of reading as a miniature desktop layout. */
+@media (min-width: 2200px) {
+  .arrival__title {
+    font-size: clamp(5.25rem, 2.9vw, 6.75rem);
+  }
+
+  .arrival__lede {
+    max-width: 40ch;
+    font-size: 1.1875rem;
+  }
+}
+
+.arrival__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px 28px;
+  width: 100%;
+  padding-top: clamp(2px, 0.8vh, 10px);
+}
+
+.arrival__scroll {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  padding-bottom: 2px;
+  color: var(--linen);
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  text-decoration: none;
+  text-transform: uppercase;
+}
+
+.arrival__scroll svg {
+  flex: 0 0 auto;
+}
+
+.arrival__scroll:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+/* On the dark arrival field the inverse button needs a light focus ring;
+   elsewhere in the homepage composition the canopy ring reads against
+   linen and stone. */
+.arrival .button:focus-visible {
+  outline-color: var(--linen);
+}
+
+.suites .button:focus-visible,
+.good-to-know .button:focus-visible {
+  outline-color: var(--canopy);
+}
+
+/* ---- 2. The Retreat ----------------------------------------------------- */
+
+.retreat {
+  border-top: 1px solid var(--hairline);
+  background: var(--linen);
+}
+
+.retreat__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(32px, 5vw, 64px);
+  align-items: center;
+}
+
+.retreat__copy {
+  min-width: 0;
+}
+
+.retreat__body {
+  margin-top: clamp(20px, 2.4vw, 30px);
+}
+
+/* With a single paragraph the quote needs its own air: keep the hairline
+   close to the copy, then let the italic line sit below it. */
+.retreat__quote {
+  margin-top: clamp(26px, 3.2vw, 40px);
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--hairline);
+}
+
+.retreat__quote p {
+  font-family: var(--font-display);
+  font-size: clamp(1.625rem, 1.3rem + 1.2vw, 2.25rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--charcoal);
+  text-wrap: balance;
+}
+
+.retreat__media {
+  min-width: 0;
+}
+
+/* ---- 3. Accommodation --------------------------------------------------- */
+
+.suites {
+  border-top: 1px solid var(--hairline);
+}
+
+.suites__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 48px);
+}
+
+.suite-tabs {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(28px, 3vw, 44px);
+}
+
+.suites__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  align-items: end;
+  padding-bottom: clamp(20px, 2.6vw, 32px);
+  border-bottom: 1px solid var(--hairline);
+}
+
+.suites__heading {
+  min-width: 0;
+}
+
+.suites__overview-link {
+  margin-top: 12px;
+}
+
+.suite-tabs__list {
+  display: none;
+  min-width: 0;
+}
+
+/* The tablist is only revealed by the script that can operate it. Without JS
+   both panels are readable; the controls never appear inert. */
+.suite-tabs[data-enhanced='true'] .suite-tabs__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 8rem), 1fr));
+  gap: 10px;
+  width: 100%;
+}
+
+.suite-tab {
+  min-width: 0;
+  min-height: 44px;
+  padding: 11px 20px;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  background: transparent;
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: var(--step--2);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.25;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: normal;
+  overflow-wrap: break-word;
+  cursor: pointer;
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.suite-tab:not([aria-selected='true']):hover {
+  border-color: var(--canopy);
+}
+
+.suite-tab[aria-selected='true'] {
+  border-color: var(--canopy);
+  background: var(--canopy);
+  color: var(--linen);
+}
+
+.suite-tab:focus-visible {
+  outline-color: var(--canopy);
+  outline-offset: 3px;
+}
+
+.suite-panel {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(24px, 3.2vw, 40px);
+  align-items: center;
+  min-width: 0;
+}
+
+.suite-tabs[data-enhanced='true'] .suite-panel:not([data-active='true']) {
+  display: none;
+}
+
+.suite-panel__media {
+  min-width: 0;
+}
+
+.suite-panel__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.6vw, 32px);
+  min-width: 0;
+}
+
+.suite-panel__intro {
+  min-width: 0;
+}
+
+.suite-panel__intro h3 {
+  font-size: var(--step-2);
+  line-height: 1.02;
+}
+
+.suite-panel__text {
+  max-width: 46ch;
+  margin-top: 14px;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--warm-grey);
+}
+
+.suite-facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+  gap: 12px;
+  margin: 0;
+  padding-block: clamp(16px, 2vw, 22px);
+  border-block: 1px solid var(--hairline);
+}
+
+.suite-facts > div {
+  min-width: 0;
+}
+
+.suite-facts dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  line-height: 1.5;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+}
+
+.suite-facts dd {
+  margin: 8px 0 0;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.suite-facts__amount {
+  white-space: nowrap;
+}
+
+/* The unit moves to the “illustrative rate only” note on narrow screens so a
+   strict IDR amount never breaks across lines. */
+@media (max-width: 639px) {
+  /* The grid is rem-based: at 200% text the three facts stack into one column
+     instead of clipping the rate amount or splitting a label mid-word. */
+  .suite-facts {
+    gap: 10px;
+  }
+
+  .suite-facts dt {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .suite-facts dd {
+    font-size: 0.75rem;
+  }
+
+  .suite-facts__unit {
+    display: none;
+  }
+}
+
+.suite-facts__unit {
+  color: var(--warm-grey);
+}
+
+.suite-panel__actions {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  min-width: 0;
+}
+
+.suite-panel__primary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 20px;
+}
+
+.suite-panel__rate-note {
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--warm-grey);
+}
+
+.suite-panel__links {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 24px;
+}
+
+.suite-jump {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid currentColor;
+  border-radius: 0;
+  background: none;
+  color: var(--charcoal);
+  font-family: var(--font-sans);
+  font-size: var(--step--1);
+  letter-spacing: 0.02em;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    color var(--dur-ui) var(--ease-out),
+    border-color var(--dur-ui) var(--ease-out);
+}
+
+.suite-jump:hover {
+  border-bottom-color: var(--warm-grey);
+  color: var(--warm-grey);
+}
+
+/* Without the switcher script both panels are already visible, so a control
+   that would only swap them must not appear as a dead button. */
+html:not(.js) .suite-jump {
+  display: none;
+}
+
+/* ---- 4. Material & Atmosphere ------------------------------------------ */
+
+.material__inner {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(32px, 4vw, 52px);
+}
+
+.material__head {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--gap-md);
+  align-items: end;
+}
+
+.material__title {
+  min-width: 0;
+}
+
+.material__intro {
+  max-width: 48ch;
+}
+
+.material__figures {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 32px;
+  align-items: start;
+}
+
+.material__figures .media {
+  margin: 0;
+}
+
+.material__facts {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 7rem), 1fr));
+  gap: 24px 32px;
+  padding-top: clamp(20px, 2.4vw, 28px);
+  border-top: 1px solid var(--canopy-hairline);
+}
+
+.material__facts > div {
+  min-width: 0;
+}
+
+.material__facts h3 {
+  font-size: calc(var(--step-1) + 0.2rem);
+  line-height: 1.15;
+  color: var(--linen);
+}
+
+.material__facts p {
+  margin-top: 6px;
+  font-size: var(--step--1);
+  line-height: 1.5;
+  color: var(--canopy-muted);
+}
+
+/* ---- 5. Beyond & Ritual ------------------------------------------------- */
+
+.experience {
+  background: var(--linen);
+}
+
+.experience__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 6vw, 72px);
+  align-items: start;
+}
+
+.experience__primary {
+  min-width: 0;
+}
+
+.experience__primary h2 {
+  max-width: 18ch;
+}
+
+.experience__body {
+  margin-top: clamp(16px, 2vw, 24px);
+}
+
+.experience__landscape {
+  margin-top: clamp(24px, 3vw, 36px);
+}
+
+.experience__caption {
+  margin-top: 12px;
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--warm-grey);
+}
+
+.experience__credit {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  opacity: 1;
+}
+
+/* Licensed-photography credits are small text: keep full opacity so warm grey
+   on linen stays above 4.5:1. */
+.material__figures .media__credit,
+.experience__ritual .media__credit {
+  opacity: 1;
+}
+
+.experience__ritual {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(16px, 2vw, 22px);
+  min-width: 0;
+}
+
+.experience__ritual h3 {
+  font-family: var(--font-display);
+  font-size: calc(var(--step-1) + 0.35rem);
+  font-style: italic;
+  font-weight: 300;
+  line-height: 1.15;
+  color: var(--charcoal);
+}
+
+.experience__ritual .eyebrow-note {
+  max-width: 40ch;
+}
+
+/* ---- 6. Good to Know ---------------------------------------------------- */
+
+.good-to-know {
+  border-top: 1px solid var(--hairline);
+  background: var(--linen);
+}
+
+.good-to-know__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(40px, 5vw, 64px);
+  align-items: start;
+}
+
+.good-to-know__aside {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(24px, 3vw, 32px);
+  min-width: 0;
+}
+
+.good-to-know__summary {
+  max-width: 34ch;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--warm-grey);
+}
+
+.good-to-know__action {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 14px;
+}
+
+.good-to-know__note {
+  font-size: var(--step--2);
+  letter-spacing: 0.02em;
+  line-height: 1.5;
+  color: var(--warm-grey);
+}
+
+.accordion {
+  min-width: 0;
+  border-top: 1px solid var(--hairline);
+}
+
+.accordion details {
+  border-bottom: 1px solid var(--hairline);
+}
+
+.accordion summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  min-height: 56px;
+  padding-block: clamp(16px, 2vw, 22px);
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  line-height: 1.15;
+  color: var(--charcoal);
+  cursor: pointer;
+  list-style: none;
+}
+
+.accordion summary::-webkit-details-marker {
+  display: none;
+}
+
+.accordion summary::after {
+  content: '+';
+  flex: 0 0 auto;
+  width: 28px;
+  font-family: var(--font-sans);
+  font-size: 1.375rem;
+  font-weight: 400;
+  line-height: 1.2;
+  text-align: center;
+  color: var(--warm-grey);
+}
+
+.accordion details[open] summary::after {
+  content: '−';
+}
+
+.accordion__body {
+  max-width: 68ch;
+  padding-bottom: clamp(16px, 2vw, 22px);
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--warm-grey);
+}
+
+.accordion__body p + p {
+  margin-top: 0.8em;
+}
+
+/* ---- Composition breakpoints ------------------------------------------- */
+
+@media (min-width: 768px) {
+  .suites__head {
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 32px;
+  }
+
+  .suite-tabs[data-enhanced='true'] .suite-tabs__list {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    width: auto;
+  }
+
+  .material__figures {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 960px) {
+  .retreat__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(40px, 4.4vw, 64px);
+  }
+
+  .suite-panel {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    gap: clamp(32px, 4vw, 56px);
+  }
+
+  .material__head {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: var(--gap-md);
+  }
+
+  .material__title {
+    grid-column: 1 / span 6;
+  }
+
+  .material__intro {
+    grid-column: 8 / span 5;
+  }
+
+  .material__facts {
+    gap: 24px;
+  }
+
+  .experience__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 40px);
+    align-items: center;
+  }
+
+  .experience__primary {
+    grid-column: 1 / span 7;
+  }
+
+  .experience__ritual {
+    grid-column: 9 / span 4;
+  }
+
+  .good-to-know__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 56px);
+    align-items: stretch;
+  }
+
+  .good-to-know__aside {
+    grid-column: 1 / span 4;
+    justify-content: space-between;
+  }
+
+  .accordion {
+    grid-column: 6 / span 7;
+  }
+}
+
+@media (max-width: 640px) {
+  .arrival {
+    min-height: min(100svh, 680px);
+    padding-top: calc(var(--header-h) + 24px);
+    padding-bottom: calc(32px + env(safe-area-inset-bottom));
+  }
+
+  .arrival__actions {
+    align-items: center;
+  }
+
+  .suite-panel__links {
+    align-items: flex-start;
+  }
+}

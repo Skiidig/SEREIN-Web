@@ -1,0 +1,42 @@
+---
+/**
+ * Homepage arrival.
+ *
+ * A single full-bleed photograph (SER-IMG-001) with one linen sheet anchored
+ * to the left and bottom viewport edges. The sheet reads as an editorial
+ * column built into the architecture, not a floating card.
+ */
+import MediaFigure from './MediaFigure.astro';
+import { SEREIN_CONFIG } from '../config/serein.config';
+
+const { brand } = SEREIN_CONFIG;
+---
+
+<section class="hero" aria-labelledby="hero-title">
+  <MediaFigure
+    slot="SER-IMG-001"
+    class="hero__media"
+    sizes="100vw"
+    widths={[640, 960, 1280, 1672]}
+    priority
+  />
+  <div class="hero__scrim" aria-hidden="true"></div>
+
+  <div class="hero__panel">
+    <p class="hero__kicker">Ubud, Bali · a fictional retreat</p>
+    <h1 id="hero-title" class="hero__title">{brand.tagline}</h1>
+    <p class="hero__sub">
+      A small retreat of stone, teak and shade, held between the garden and the pool. Two
+      places to stay. Nothing to rush toward.
+    </p>
+    <div class="hero__actions actions">
+      <a class="button" href="/inquire">Plan your stay</a>
+      <a class="text-link" href="#retreat">Explore the retreat</a>
+    </div>
+    <p class="hero__note">
+      A fictional property by {brand.studio}. Imagery and rates are illustrative; nothing is
+      reserved.
+    </p>
+    <p class="hero__caption">The arrival court, early morning</p>
+  </div>
+</section>

@@ -1,0 +1,216 @@
+/* ==========================================================================
+   SEREIN — footer
+   --------------------------------------------------------------------------
+   A compact canopy close: asymmetric editorial columns (5 : 2 : 2 : 3), one
+   line of photography credits, the concept disclosure and the studio line.
+   No invented addresses, contact details, social accounts or newsletter.
+   ========================================================================== */
+
+.site-footer {
+  width: 100%;
+  padding-block: clamp(36px, 4vw, 52px) clamp(22px, 2.4vw, 30px);
+  border-top: 1px solid var(--canopy-hairline);
+  background: var(--canopy);
+  color: var(--linen);
+}
+
+.site-footer__top {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(28px, 3.2vw, 44px) clamp(20px, 4vw, 32px);
+}
+
+.site-footer__brand,
+.site-footer__details {
+  grid-column: 1 / -1;
+}
+
+.site-footer__brand {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.footer-wordmark {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.footer-tagline {
+  font-size: var(--step--1);
+  line-height: 1.6;
+  color: var(--canopy-muted);
+}
+
+.site-footer__nav h2,
+.site-footer__details h2 {
+  margin-bottom: 12px;
+  font-family: var(--font-sans);
+  font-size: var(--step--2);
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--linen);
+}
+
+.site-footer__nav ul {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: var(--step--1);
+}
+
+.site-footer__nav li {
+  margin: 0;
+}
+
+.site-footer__nav a {
+  display: inline-block;
+  padding-block: 5px;
+  color: var(--canopy-muted);
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+.site-footer__nav a:hover {
+  color: var(--linen);
+  text-decoration: underline;
+  text-underline-offset: 0.35em;
+}
+
+.site-footer__details {
+  font-size: var(--step--1);
+  line-height: 1.7;
+  color: var(--canopy-muted);
+}
+
+.site-footer__details p + p {
+  margin-top: 2px;
+}
+
+.site-footer__details .detail-strong {
+  color: var(--linen);
+}
+
+.site-footer__credit-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 2px 6px;
+  margin-top: clamp(20px, 2.4vw, 30px);
+  padding-top: 14px;
+  border-top: 1px solid var(--canopy-hairline);
+  font-size: 0.75rem;
+  line-height: 1.9;
+  color: var(--canopy-muted);
+}
+
+.site-footer__credit-list {
+  display: inline;
+}
+
+.site-footer__credit-line a {
+  display: inline-block;
+  padding-block: 3px;
+  color: var(--canopy-muted);
+  line-height: 1.6;
+  text-decoration-color: var(--canopy-hairline);
+}
+
+.site-footer__credit-line a + a::before {
+  content: '·';
+  margin-inline: 0.5em;
+  color: var(--canopy-muted);
+  text-decoration: none;
+}
+
+.site-footer__credit-line a:hover {
+  color: var(--linen);
+}
+
+.site-footer__bottom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px 32px;
+  margin-top: 16px;
+  padding-top: 14px;
+  border-top: 1px solid var(--canopy-hairline);
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--canopy-muted);
+}
+
+.site-footer__summary {
+  max-width: 62ch;
+  text-align: right;
+  text-wrap: balance;
+}
+
+@media (max-width: 639px) {
+  .site-footer__credit-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 28px;
+    padding-block: 3px;
+  }
+
+  .site-footer__credit-list a + a::before {
+    content: none;
+  }
+
+  .site-footer__summary {
+    max-width: none;
+    text-align: left;
+  }
+}
+
+@media (min-width: 960px) {
+  .site-footer__top {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(24px, 3vw, 48px);
+    align-items: start;
+  }
+
+  .site-footer__brand {
+    grid-column: 1 / span 5;
+  }
+
+  .site-footer__nav--explore {
+    grid-column: 6 / span 2;
+  }
+
+  .site-footer__nav--suites {
+    grid-column: 8 / span 2;
+  }
+
+  .site-footer__details {
+    grid-column: 10 / span 3;
+  }
+}
+
+/* ---- Compact planner bar ------------------------------------------------ */
+
+.site-footer--compact {
+  padding-block: 20px;
+}
+
+.site-footer__bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 24px;
+  font-size: 0.75rem;
+  letter-spacing: 0.02em;
+  color: var(--canopy-muted);
+}

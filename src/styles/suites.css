@@ -1,0 +1,282 @@
+/* ==========================================================================
+   SEREIN — suites overview
+   --------------------------------------------------------------------------
+   SER-VIS-003-F2. Visual target: docs/design-reference/serein_rooms.html.
+   Left-aligned editorial intro, alternating 12-col suite rows (linen/stone),
+   and a two-column shared characteristics & stay-policy band.
+   ========================================================================== */
+
+/* ---- 1. Editorial intro ------------------------------------------------ */
+
+.suites-intro {
+  background: var(--linen);
+  border-bottom: 1px solid var(--hairline);
+  padding-block: clamp(40px, 5vw, 64px);
+}
+
+.suites-intro__inner {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.suites-intro__heading .label {
+  margin-bottom: 12px;
+}
+
+.suites-intro__title {
+  font-size: clamp(3rem, 2.2rem + 2.8vw, 3.75rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.025em;
+}
+
+.suites-intro__note {
+  max-width: 38ch;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--warm-grey);
+}
+
+@media (min-width: 768px) {
+  .suites-intro__inner {
+    flex-direction: row;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: clamp(24px, 5vw, 64px);
+  }
+
+  .suites-intro__note {
+    flex: 0 1 34ch;
+    text-align: right;
+  }
+
+  .suites-intro__heading {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+}
+
+/* ---- 2. Suite showcase rows -------------------------------------------- */
+
+.suite-showcase {
+  background: var(--linen);
+  padding-block: clamp(56px, 6.4vw, 96px);
+}
+
+.suite-showcase--stone {
+  background: var(--stone);
+  border-top: 1px solid var(--hairline);
+}
+
+.suite-showcase__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(28px, 4vw, 48px);
+  align-items: center;
+}
+
+.suite-showcase__media {
+  min-width: 0;
+}
+
+.suite-showcase__media .media__frame {
+  aspect-ratio: 16 / 10;
+}
+
+.suite-showcase__body {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(20px, 2.4vw, 28px);
+  min-width: 0;
+}
+
+.suite-showcase__intro .label {
+  margin-bottom: 10px;
+}
+
+.suite-showcase__intro h2 {
+  font-size: clamp(2.25rem, 1.8rem + 1.4vw, 3rem);
+  line-height: 1.02;
+}
+
+.suite-showcase__copy {
+  margin-top: 12px;
+  max-width: 46ch;
+  font-size: 0.875rem;
+  line-height: 1.7;
+  color: var(--warm-grey);
+}
+
+.suite-showcase__meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 5.5rem), 1fr));
+  gap: 16px;
+  margin: 0;
+  padding-block: 20px;
+  border-block: 1px solid var(--hairline);
+}
+
+.suite-showcase__meta > div {
+  min-width: 0;
+}
+
+.suite-showcase__meta dt {
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  line-height: 1.4;
+  text-transform: uppercase;
+  color: var(--warm-grey);
+}
+
+.suite-showcase__meta dd {
+  margin: 6px 0 0;
+  font-size: 0.875rem;
+  line-height: 1.4;
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.suite-showcase__unit {
+  display: block;
+  margin-top: 2px;
+  font-size: 0.6875rem;
+  color: var(--warm-grey);
+}
+
+.suite-showcase__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 16px 24px;
+}
+
+@media (max-width: 959px) {
+  .suite-showcase--reverse .suite-showcase__media {
+    order: -1;
+  }
+}
+
+@media (min-width: 960px) {
+  .suite-showcase__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 48px);
+  }
+
+  .suite-showcase__media {
+    grid-column: 1 / span 7;
+  }
+
+  .suite-showcase__body {
+    grid-column: 8 / span 5;
+  }
+
+  .suite-showcase--reverse .suite-showcase__body {
+    grid-column: 1 / span 5;
+    order: 1;
+  }
+
+  .suite-showcase--reverse .suite-showcase__media {
+    grid-column: 6 / span 7;
+    order: 2;
+  }
+}
+
+/* ---- 3. Shared characteristics & stay policy --------------------------- */
+
+.suites-shared {
+  background: var(--linen);
+  border-top: 1px solid var(--hairline);
+  padding-block: clamp(56px, 6.4vw, 88px);
+}
+
+.suites-shared__grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(36px, 5vw, 64px);
+  align-items: start;
+}
+
+.suites-shared__col {
+  min-width: 0;
+}
+
+.suites-shared h2 {
+  font-size: var(--step-2);
+  line-height: 1.08;
+}
+
+.suites-shared__sub {
+  margin-top: 8px;
+  font-size: 0.875rem;
+  line-height: 1.65;
+  color: var(--warm-grey);
+}
+
+.suites-shared__list {
+  margin: 24px 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.875rem;
+  color: var(--warm-grey);
+}
+
+.suites-shared__list li {
+  margin: 0;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--hairline);
+  line-height: 1.55;
+}
+
+.suites-shared__policy {
+  margin: 24px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--hairline);
+  font-size: 0.875rem;
+}
+
+.suites-shared__policy > div {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 6px 16px;
+  padding-block: 14px;
+  border-bottom: 1px solid var(--hairline);
+}
+
+.suites-shared__policy dt {
+  color: var(--warm-grey);
+}
+
+.suites-shared__policy dd {
+  margin: 0;
+  color: var(--charcoal);
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+
+@media (min-width: 960px) {
+  .suites-shared__grid {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: clamp(32px, 4vw, 64px);
+  }
+
+  .suites-shared__col--amenities {
+    grid-column: 1 / span 5;
+  }
+
+  .suites-shared__col--policy {
+    grid-column: 7 / span 6;
+  }
+}
+
+/* ---- Small-viewport text guard ----------------------------------------- */
+
+@media (max-width: 640px) {
+  .suites-intro__title {
+    font-size: min(clamp(3rem, 2.2rem + 2.8vw, 3.75rem), calc(1.05rem + 8.2vw));
+  }
+}

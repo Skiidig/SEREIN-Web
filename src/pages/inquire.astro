@@ -1,0 +1,339 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaFigure from '../components/MediaFigure.astro';
+import DisclosureList from '../components/DisclosureList.astro';
+import { SEREIN_CONFIG } from '../config/serein.config';
+import { formatIdr } from '../lib/currency';
+
+const { accommodations, preferences, stayPolicy } = SEREIN_CONFIG;
+const garden = accommodations.find((entry) => entry.id === 'garden-suite')!;
+const pool = accommodations.find((entry) => entry.id === 'pool-residence')!;
+
+const bedroomLabel = (bedrooms: number): string =>
+  `${bedrooms === 1 ? 'One' : bedrooms === 2 ? 'Two' : String(bedrooms)} ${
+    bedrooms === 1 ? 'bedroom' : 'bedrooms'
+  }`;
+
+const description =
+  'Compare suites, choose dates and guests, and see what a stay would cost in this fictional retreat concept by ASTAWORKS.';
+---
+
+<BaseLayout title="Plan your stay" description={description} compactHeader compactFooter>
+  <section class="planner-intro" aria-labelledby="planner-heading">
+    <div class="wrap planner-intro__inner">
+      <div class="planner-intro__copy">
+        <h1 id="planner-heading" class="planner-intro__title">Plan your stay.</h1>
+      </div>
+      <p class="planner-intro__note">
+        Explore dates and rates for a fictional stay in Ubud.
+      </p>
+    </div>
+  </section>
+
+  <section class="planner-page" aria-label="Stay planner">
+    <div class="wrap planner-layout">
+      <div class="planner-main">
+        <p class="issues" id="planner-notice" hidden></p>
+
+        <div class="issues" id="planner-errors" role="alert" hidden>
+          <h2 id="planner-errors-heading" tabindex="-1">Check your selection</h2>
+          <ul id="planner-errors-list"></ul>
+        </div>
+
+        <form id="planner-form" novalidate>
+          <fieldset class="step" id="accommodation-group" tabindex="-1">
+            <legend class="step__legend">
+              <span class="step__legend-main">Choose a suite</span>
+              <span class="step__aside">One suite per stay</span>
+            </legend>
+
+            <div class="suite-grid">
+              {
+                accommodations.map((accommodation) => (
+                  <label class="suite-card" for={`accommodation-${accommodation.id}`}>
+                    <input
+                      class="suite-card__radio"
+                      type="radio"
+                      id={`accommodation-${accommodation.id}`}
+                      name="accommodation"
+                      value={accommodation.id}
+                    />
+                    <span class="suite-card__body">
+                      <span class="suite-card__head">
+                        <span class="suite-card__eyebrow">{bedroomLabel(accommodation.bedrooms)}</span>
+                        <span class="suite-card__mark" aria-hidden="true" />
+                        <span class="suite-card__badge" aria-hidden="true">
+                          Selected
+                        </span>
+                      </span>
+                      <span class="suite-card__name">{accommodation.name}</span>
+                      <span class="suite-card__footer">
+                        <span>Up to {accommodation.maxGuests} guests</span>
+                        <span class="suite-card__rate">
+                          {formatIdr(accommodation.nightlyRateIdr)} <span>/ night</span>
+                        </span>
+                      </span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+
+          </fieldset>
+
+          <div class="planner-row">
+            <fieldset class="step" id="dates-group" tabindex="-1">
+              <legend class="step__legend">
+                <span class="step__legend-main">Dates</span>
+              </legend>
+
+              <div class="field-grid field-grid--dates">
+                <div class="field">
+                  <label for="check-in">Check-in</label>
+                  <input
+                    class="input"
+                    type="date"
+                    id="check-in"
+                    name="checkIn"
+                    autocomplete="off"
+                  />
+                </div>
+                <div class="field">
+                  <label for="check-out">Check-out</label>
+                  <input
+                    class="input"
+                    type="date"
+                    id="check-out"
+                    name="checkOut"
+                    autocomplete="off"
+                  />
+                </div>
+              </div>
+
+              <p class="step__hint">
+                Stays run from {stayPolicy.minNights} to {stayPolicy.maxNights} nights, up to
+                {' '}{stayPolicy.maxAdvanceMonths} months ahead.
+              </p>
+            </fieldset>
+
+            <fieldset class="step" id="guests-group" tabindex="-1">
+              <legend class="step__legend">
+                <span class="step__legend-main">Guests</span>
+              </legend>
+
+              <div class="field">
+                <label for="guests">Number of guests</label>
+                <input
+                  class="input"
+                  type="number"
+                  id="guests"
+                  name="guests"
+                  inputmode="numeric"
+                  min="1"
+                  step="1"
+                  placeholder="2"
+                  autocomplete="off"
+                />
+              </div>
+
+              <p class="step__hint">
+                {garden.name} sleeps {garden.maxGuests} · {pool.name} sleeps {pool.maxGuests}
+              </p>
+            </fieldset>
+          </div>
+
+          <fieldset class="step" id="preferences-group" tabindex="-1">
+            <legend class="step__legend">
+              <span class="step__legend-main">Optional preferences</span>
+            </legend>
+
+            <p class="step__hint">
+              Preferences appear in your itinerary only. They don’t arrange services or change the estimate.
+            </p>
+
+            <div class="preference-list">
+              {
+                preferences.map((preference) => (
+                  <label class="preference" for={`preference-${preference.id}`}>
+                    <input
+                      class="preference__input"
+                      type="checkbox"
+                      id={`preference-${preference.id}`}
+                      name="preferences"
+                      value={preference.id}
+                    />
+                    <span class="preference__indicator" aria-hidden="true" />
+                    <span class="preference__body">
+                      <span class="preference__label">{preference.label}</span>
+                    </span>
+                  </label>
+                ))
+              }
+            </div>
+          </fieldset>
+
+          <noscript>
+            <p class="field__error">
+              Enable JavaScript to check dates and see a stay estimate.
+            </p>
+          </noscript>
+        </form>
+      </div>
+
+      <aside class="planner-summary" aria-label="Your stay">
+        <div class="summary-preview">
+          <div class="summary-media">
+            <div class="summary-media__panel" data-planner-media="garden-suite">
+              <MediaFigure
+                slot="SER-IMG-003"
+                ratio="16 / 10"
+                sizes="(min-width: 1024px) 34vw, (min-width: 640px) 90vw, 100vw"
+                widths={[480, 720, 960, 1448]}
+              />
+            </div>
+            <div class="summary-media__panel" data-planner-media="pool-residence" hidden>
+              <MediaFigure
+                slot="SER-IMG-005"
+                ratio="16 / 10"
+                sizes="(min-width: 1024px) 34vw, (min-width: 640px) 90vw, 100vw"
+                widths={[480, 720, 960, 1672]}
+              />
+            </div>
+          </div>
+          <p class="summary-preview__eyebrow" id="summary-room-eyebrow">Illustrative stay</p>
+          <h2 class="summary-preview__title" id="summary-room-title">Your stay</h2>
+          <p class="rate-note" id="selected-rate" hidden></p>
+        </div>
+
+        <p class="planner-summary__empty" id="planner-empty">
+          Choose a suite, dates and guest count to see an estimate.
+        </p>
+
+        <section class="estimate" id="planner-estimate" aria-labelledby="planner-estimate-heading" hidden>
+          <h3 class="estimate__title" id="planner-estimate-heading">Illustrative estimate</h3>
+          <dl class="estimate__rows">
+            <div>
+              <dt>Dates</dt>
+              <dd data-estimate="dates"></dd>
+            </div>
+            <div>
+              <dt>Nights</dt>
+              <dd data-estimate="nights"></dd>
+            </div>
+            <div>
+              <dt>Guests</dt>
+              <dd data-estimate="guests"></dd>
+            </div>
+          </dl>
+          <p class="estimate__total">
+            <span>Illustrative total</span>
+            <strong class="estimate__amount" data-estimate="subtotal"></strong>
+          </p>
+          <p class="estimate__fine">{SEREIN_CONFIG.disclosures.taxesNotIncluded}</p>
+        </section>
+
+        <section class="summary" id="itinerary-summary" aria-labelledby="summary-heading" hidden>
+          <div class="summary__head">
+            <h2 id="summary-heading" tabindex="-1">Your stay</h2>
+          </div>
+
+          <div class="summary__group summary__group--room">
+            <p class="summary__label">Accommodation</p>
+            <div class="summary__group-head">
+              <p class="summary__room" data-summary="accommodation"></p>
+              <a class="summary__edit" href="#accommodation-group" aria-label="Edit accommodation">
+                Edit
+              </a>
+            </div>
+          </div>
+
+          <div class="summary__group">
+            <div class="summary__group-head">
+              <p class="summary__label">Stay dates</p>
+              <a class="summary__edit" href="#dates-group" aria-label="Edit stay dates">Edit</a>
+            </div>
+            <dl class="summary__pair">
+              <div>
+                <dt>Check-in</dt>
+                <dd data-summary="check-in"></dd>
+              </div>
+              <div>
+                <dt>Check-out</dt>
+                <dd data-summary="check-out"></dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="summary__group">
+            <div class="summary__group-head">
+              <p class="summary__label">Stay</p>
+              <a class="summary__edit" href="#guests-group" aria-label="Edit guests">Edit</a>
+            </div>
+            <dl class="summary__small">
+              <div>
+                <dt>Nights</dt>
+                <dd><span data-summary="nights"></span> nights</dd>
+              </div>
+              <div>
+                <dt>Guests</dt>
+                <dd><span data-summary="guests"></span> guests</dd>
+              </div>
+            </dl>
+          </div>
+
+          <div class="summary__group">
+            <p class="summary__label">Breakdown</p>
+            <p class="summary__rate" data-summary="rate"></p>
+          </div>
+
+          <div class="summary__group">
+            <div class="summary__group-head">
+              <p class="summary__label">Preferences</p>
+              <a class="summary__edit" href="#preferences-group" aria-label="Edit preferences">
+                Edit
+              </a>
+            </div>
+            <p class="summary__preferences" data-summary="preferences"></p>
+          </div>
+
+          <div class="summary__total">
+            <p class="summary__label">Illustrative accommodation subtotal</p>
+            <p class="summary__amount" data-summary="subtotal"></p>
+            <p class="summary__fine">
+              {SEREIN_CONFIG.disclosures.taxesNotIncluded}
+            </p>
+          </div>
+        </section>
+
+        <div class="planner-summary__action">
+          <button class="planner-submit" type="submit" id="planner-submit" form="planner-form" disabled>
+            Review stay summary
+          </button>
+          <p class="planner-summary__fine">
+            No reservation is made. Nothing is sent or stored.
+          </p>
+        </div>
+
+        <p id="planner-status" class="visually-hidden" role="status" aria-live="polite"></p>
+      </aside>
+    </div>
+  </section>
+
+  <div class="disclosures-strip">
+    <div class="wrap">
+      <DisclosureList
+        keys={[
+          'concept',
+          'illustrativePricing',
+          'noAvailability',
+          'noReservation',
+          'noPersonalInformation',
+        ]}
+      />
+    </div>
+  </div>
+</BaseLayout>
+
+<script>
+  import '../scripts/planner';
+</script>

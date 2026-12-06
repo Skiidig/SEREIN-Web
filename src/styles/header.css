@@ -1,0 +1,792 @@
+/* ==========================================================================
+   SEREIN — header and primary navigation
+   --------------------------------------------------------------------------
+   One fixed bar: wordmark, tracked uppercase links, a boxed plan CTA.
+   Over the arrival photograph it is transparent with linen type; after the
+   first scroll it becomes linen with charcoal type and a hairline base.
+
+   On narrow screens — and on the planner route below 960px — the same
+   navigation becomes a full-viewport editorial sheet. The full-screen
+   behaviour, focus containment, scroll lock and no-JS fallback are the
+   SER-VIS-002 improvements, retained and restyled.
+   ========================================================================== */
+
+.site-header {
+  position: fixed;
+  inset: 0 0 auto 0;
+  z-index: 60;
+  display: flex;
+  align-items: center;
+  min-height: var(--header-safe);
+  padding-top: env(safe-area-inset-top, 0px);
+  background: var(--linen);
+  color: var(--charcoal);
+  border-bottom: 1px solid transparent;
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.site-header[data-overlay='true']:not(.is-scrolled):not(.is-menu-open) {
+  background: transparent;
+  color: var(--linen);
+  border-bottom-color: transparent;
+}
+
+.site-header.is-scrolled,
+.site-header.is-menu-open {
+  background: var(--linen);
+  color: var(--charcoal);
+  border-bottom-color: var(--hairline);
+}
+
+.site-header[data-overlay='true']:not(.is-scrolled, .is-over-panel, .is-menu-open) .wordmark__name {
+  text-shadow: 0 1px 3px var(--canopy);
+}
+
+.site-header.is-menu-open {
+  transition: none;
+}
+
+/* The arrival copy can reach the header band on short viewports or at large
+   text sizes. Rather than place linen type on linen, the bar becomes solid. */
+.site-header[data-overlay='true'].is-over-panel:not(.is-menu-open) {
+  background: var(--linen);
+  color: var(--charcoal);
+  border-bottom-color: var(--hairline);
+}
+
+.header__bar {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0 24px;
+  width: 100%;
+  min-height: var(--header-h);
+}
+
+.wordmark {
+  position: relative;
+  z-index: 4;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  flex: 0 0 auto;
+  text-decoration: none;
+}
+
+.wordmark__name {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  line-height: 1;
+  text-transform: uppercase;
+}
+
+.header__place {
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header__back {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-width: 44px;
+  min-height: 44px;
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.header__back:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.4em;
+}
+
+/* ---- Desktop navigation ------------------------------------------------ */
+
+.site-nav {
+  position: static;
+  z-index: 2;
+  display: flex;
+  flex: 1 1 auto;
+  align-items: center;
+  justify-content: flex-end;
+  min-width: 0;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: 0;
+  pointer-events: none;
+}
+
+.site-nav ul {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(10px, 1.7vw, 28px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+}
+
+.site-nav li {
+  margin: 0;
+}
+
+.site-nav__note {
+  display: none;
+}
+
+.site-nav a {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 2px;
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+}
+
+.site-nav a::after {
+  content: '';
+  position: absolute;
+  left: 2px;
+  right: 2px;
+  bottom: 10px;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-out);
+}
+
+.site-nav a:hover::after,
+.site-nav a[aria-current='page']::after {
+  transform: scaleX(1);
+}
+
+.site-nav .nav-cta {
+  margin-left: clamp(8px, 1.2vw, 20px);
+  min-height: 40px;
+  padding: 0 18px;
+  border: 1px solid currentColor;
+  color: inherit;
+  transition: border-color var(--dur-ui) var(--ease-out);
+}
+
+.site-nav .nav-cta::after {
+  display: none;
+}
+
+/* A faint canopy wash keeps the outlined CTA and its label legible over
+   foliage without turning it into a filled button. */
+.site-header[data-overlay='true']:not(.is-scrolled, .is-over-panel, .is-menu-open) .nav-cta {
+  background: color-mix(in srgb, var(--canopy) 22%, transparent);
+}
+
+.site-nav .nav-cta:hover {
+  background: var(--canopy);
+  border-color: var(--canopy);
+  color: var(--linen);
+}
+
+/* Linen type needs ink when the CTA fills with linen. */
+.site-header[data-overlay='true']:not(.is-scrolled, .is-over-panel, .is-menu-open) .nav-cta:hover {
+  background: var(--linen);
+  border-color: var(--linen);
+  color: var(--canopy);
+}
+
+/* ---- Menu control ------------------------------------------------------ */
+
+.nav-toggle {
+  position: relative;
+  z-index: 4;
+  display: none;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  min-width: 44px;
+  padding: 0 2px 0 8px;
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  cursor: pointer;
+}
+
+/* A hidden toggle stays hidden until the script enables it. */
+.nav-toggle[hidden] {
+  display: none;
+}
+
+.nav-toggle__bars {
+  position: relative;
+  display: inline-block;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+}
+
+.nav-toggle__bars::before,
+.nav-toggle__bars::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 22px;
+  height: 1px;
+  background: currentColor;
+  transition: transform 220ms var(--ease-out), top 220ms var(--ease-out);
+}
+
+.nav-toggle__bars::before {
+  top: -7px;
+}
+
+.nav-toggle__bars::after {
+  top: 7px;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bars {
+  background: transparent;
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bars::before {
+  top: 0;
+  transform: rotate(45deg);
+}
+
+.nav-toggle[aria-expanded='true'] .nav-toggle__bars::after {
+  top: 0;
+  transform: rotate(-45deg);
+}
+
+@media (max-width: 380px) {
+  .nav-toggle__label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+/* ---- The planner's compact three-part bar ------------------------------ */
+
+.site-header--compact .header__bar {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  gap: 12px;
+}
+
+.site-header--compact .header__lead {
+  justify-self: start;
+}
+
+.site-header--compact .wordmark {
+  justify-self: center;
+}
+
+.site-header--compact .header__tools {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: clamp(10px, 1.4vw, 20px);
+}
+
+.site-header--compact .nav-toggle {
+  display: inline-flex;
+}
+
+/* At desktop widths the compact planner bar keeps the reference's restrained
+   three-part header: back link, centred wordmark, place. There is no Menu
+   control, so the full-screen sheet cannot be opened at this width. */
+@media (min-width: 960px) {
+  .site-header--compact .nav-toggle {
+    display: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .site-header--compact .header__place {
+    display: none;
+  }
+
+  .site-header--compact .header__bar {
+    grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  }
+
+  .site-header--compact .wordmark__name {
+    font-size: 1.0625rem;
+    letter-spacing: 0.1em;
+  }
+
+  .site-header--compact .header__back {
+    font-size: 0.625rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* At 320px with enlarged text the back label, wordmark and menu control
+   cannot share the bar; the arrow keeps its accessible name and the grid
+   stays inside the viewport. */
+@media (max-width: 480px) {
+  .header__back-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .site-header--compact .header__lead,
+  .site-header--compact .header__tools {
+    min-width: 0;
+  }
+}
+
+/* ---- Overlay navigation (narrow screens) ------------------------------- */
+
+@media (max-width: 959px) {
+  .nav-toggle {
+    display: inline-flex;
+  }
+
+  /* The sheet covers the viewport, safe areas included. The bar stays above
+     it and keeps the wordmark and close control visible. */
+  .site-nav {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: flex-start;
+    width: auto;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: calc(var(--header-safe) + clamp(12px, 3.4vh, 28px)) var(--gutter)
+      calc(28px + env(safe-area-inset-bottom));
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    background: var(--linen);
+    color: var(--charcoal);
+    pointer-events: none;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(14px);
+    transition: none;
+  }
+
+  .site-nav[data-enhanced='true'][data-open='true'] {
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex: 1 1 auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+    margin: 0;
+    padding: 0;
+  }
+
+  .site-nav li {
+    margin: 0;
+  }
+
+  .site-nav__item {
+    position: relative;
+  }
+
+  .site-nav__item::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 1px;
+    background: var(--hairline);
+  }
+
+  .site-nav a {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 64px;
+    padding: 14px 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5rem + 2.4vw, 2.75rem);
+    font-weight: 300;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+    text-transform: none;
+  }
+
+  .site-nav a::after {
+    display: none;
+  }
+
+  .site-nav a[aria-current='page'] {
+    color: var(--warm-grey);
+  }
+
+  .site-nav li.site-nav__cta-item {
+    margin-top: auto;
+    padding-top: clamp(28px, 6vh, 56px);
+  }
+
+  .site-nav li.site-nav__cta-item::after {
+    display: none;
+  }
+
+  .site-nav .nav-cta {
+    justify-content: center;
+    width: 100%;
+    min-height: 54px;
+    margin: 0;
+    padding: 0 24px;
+    border: 1px solid var(--canopy);
+    background: var(--canopy);
+    color: var(--linen);
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+  }
+
+  .site-nav .nav-cta:hover {
+    background: var(--charcoal);
+    border-color: var(--charcoal);
+    color: var(--linen);
+  }
+
+  .site-header.is-menu-open .header__bar {
+    z-index: 3;
+  }
+
+  .site-nav__note {
+    display: block;
+    margin-top: clamp(18px, 3vh, 28px);
+    color: var(--warm-grey);
+    font-size: var(--step--2);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  .site-header.is-menu-open {
+    inset: 0;
+    height: 100svh;
+    align-items: flex-start;
+    background: var(--linen);
+    border-bottom-color: transparent;
+  }
+
+  .site-header.is-menu-open .header__bar {
+    height: var(--header-h);
+    background: var(--linen);
+    border-bottom: 1px solid var(--hairline);
+  }
+}
+
+/* ---- Compact variant: the same overlay below 960px --------------------- */
+
+.site-header--compact .site-nav {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  justify-content: flex-start;
+  width: auto;
+  max-width: none;
+  height: auto;
+  margin: 0;
+  padding: calc(var(--header-safe) + clamp(12px, 3.4vh, 28px)) var(--gutter)
+    calc(28px + env(safe-area-inset-bottom));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--linen);
+  color: var(--charcoal);
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(14px);
+  transition: none;
+}
+
+.site-header--compact .site-nav[data-enhanced='true'][data-open='true'] {
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: transform var(--dur-ui) var(--ease-out);
+}
+
+.site-header--compact .site-nav ul {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.site-header--compact .site-nav li {
+  margin: 0;
+}
+
+.site-header--compact .site-nav__item {
+  position: relative;
+}
+
+.site-header--compact .site-nav__item::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--hairline);
+}
+
+.site-header--compact .site-nav a {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 64px;
+  padding: 14px 0;
+  font-family: var(--font-display);
+  font-size: clamp(2rem, 1.5rem + 2.4vw, 2.75rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.01em;
+  text-transform: none;
+}
+
+.site-header--compact .site-nav a::after {
+  display: none;
+}
+
+.site-header--compact .site-nav a[aria-current='page'] {
+  color: var(--warm-grey);
+}
+
+.site-header--compact .site-nav li.site-nav__cta-item {
+  margin-top: auto;
+  padding-top: clamp(28px, 6vh, 56px);
+}
+
+.site-header--compact .site-nav li.site-nav__cta-item::after {
+  display: none;
+}
+
+.site-header--compact .site-nav .nav-cta {
+  justify-content: center;
+  width: 100%;
+  min-height: 54px;
+  margin: 0;
+  padding: 0 24px;
+  border: 1px solid var(--canopy);
+  background: var(--canopy);
+  color: var(--linen);
+  font-family: var(--font-sans);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+}
+
+.site-header--compact .site-nav .nav-cta:hover {
+  background: var(--charcoal);
+  border-color: var(--charcoal);
+  color: var(--linen);
+}
+
+.site-header--compact .site-nav__note {
+  display: block;
+  margin-top: clamp(18px, 3vh, 28px);
+  color: var(--warm-grey);
+  font-size: var(--step--2);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.site-header--compact.is-menu-open {
+  inset: 0;
+  height: 100svh;
+  align-items: flex-start;
+  background: var(--linen);
+  border-bottom-color: transparent;
+}
+
+.site-header--compact.is-menu-open .header__bar {
+  z-index: 3;
+  height: var(--header-h);
+  background: var(--linen);
+  border-bottom: 1px solid var(--hairline);
+}
+
+/* ---- Without JavaScript ------------------------------------------------ */
+
+@media (max-width: 959px) {
+  html:not(.js) .site-nav,
+  html:not(.js) .site-header--compact .site-nav {
+    position: static;
+    inset: auto;
+    display: block;
+    width: auto;
+    max-width: none;
+    height: auto;
+    margin: 0;
+    padding: 14px var(--gutter) 10px;
+    overflow: visible;
+    background: transparent;
+    color: var(--charcoal);
+    border-bottom: 1px solid var(--hairline);
+    pointer-events: auto;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    transition: none;
+  }
+
+  html:not(.js) .site-nav ul,
+  html:not(.js) .site-header--compact .site-nav ul {
+    display: block;
+  }
+
+  /* The navigation now lives inside the bar; without the script it takes a
+     full row beneath the wordmark instead of sitting beside it. */
+  html:not(.js) .header__bar {
+    flex-wrap: wrap;
+  }
+
+  html:not(.js) .site-nav {
+    flex: 1 0 100%;
+  }
+
+  html:not(.js) .site-nav a,
+  html:not(.js) .site-header--compact .site-nav a {
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+    min-height: 44px;
+    padding: 10px 0;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  html:not(.js) .site-nav li.site-nav__cta-item,
+  html:not(.js) .site-header--compact .site-nav li.site-nav__cta-item {
+    margin-top: 16px;
+    padding-top: 0;
+  }
+
+  html:not(.js) .site-nav .nav-cta,
+  html:not(.js) .site-header--compact .site-nav .nav-cta {
+    justify-content: center;
+    width: auto;
+    min-height: 44px;
+    padding: 0 20px;
+  }
+
+  html:not(.js) .site-header {
+    position: static;
+    inset: auto;
+    display: block;
+    height: auto;
+    padding-block: 8px;
+    background: var(--linen);
+    color: var(--charcoal);
+  }
+
+  html:not(.js) .site-header[data-overlay='true']:not(.is-menu-open) {
+    background: var(--linen);
+    color: var(--charcoal);
+    border-bottom-color: transparent;
+  }
+
+  html:not(.js) .header__bar {
+    height: auto;
+    min-height: 48px;
+  }
+}
+
+/* The compact bar keeps its three-part order at every width; without JS the
+   navigation simply follows beneath it. */
+html:not(.js) .site-header--compact .nav-toggle {
+  display: none;
+}
+
+html:not(.js) .site-header--compact {
+  position: static;
+  height: auto;
+  padding-block: 8px;
+}
+
+html:not(.js) .site-header--compact .site-nav {
+  position: static;
+  display: block;
+  height: auto;
+  margin-top: 8px;
+  grid-column: 1 / -1;
+  padding: 0;
+  pointer-events: auto;
+  opacity: 1;
+  visibility: visible;
+  transform: none;
+  transition: none;
+}
+
+@media (min-width: 960px) {
+  html:not(.js) .site-header--compact .site-nav ul {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: var(--gap-sm);
+  }
+
+  html:not(.js) .site-header--compact .site-nav a {
+    min-height: 44px;
+    padding-block: 0;
+    font-family: var(--font-sans);
+    font-size: var(--step--2);
+  }
+
+  html:not(.js) .site-header--compact .site-nav li.site-nav__cta-item {
+    margin: 0;
+    padding: 0;
+  }
+
+  html:not(.js) .site-header--compact .site-nav .site-nav__note {
+    display: none;
+  }
+}
+
+/* The first link receives keyboard focus as the sheet opens. */
+.site-header .site-nav[data-enhanced='true'][data-open='true']:focus-within {
+  opacity: 1;
+  transform: none;
+  transition: none;
+}

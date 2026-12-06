@@ -1,0 +1,173 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaFigure from '../components/MediaFigure.astro';
+import DisclosureList from '../components/DisclosureList.astro';
+import { SEREIN_CONFIG } from '../config/serein.config';
+import { formatIdr } from '../lib/currency';
+import { buildInquiryHref, buildStayHref } from '../lib/stay-params';
+
+const { accommodations, stayPolicy, brand } = SEREIN_CONFIG;
+const garden = accommodations.find((entry) => entry.id === 'garden-suite')!;
+const pool = accommodations.find((entry) => entry.id === 'pool-residence')!;
+const totalUnits = accommodations.reduce((sum, entry) => sum + entry.units, 0);
+const showcaseImageSizes = '(min-width: 1600px) 780px, (min-width: 960px) 56vw, calc(100vw - max(48px, 9vw))';
+
+const sharedAmenities = [
+  'Private garden or pool orientation',
+  'Outdoor seating area',
+  'Air conditioning',
+  'Drinking water provided',
+];
+
+const description =
+  `Two ways to stay at ${brand.displayName}, an eight-room fictional architectural retreat concept by ${brand.studio}. Compare the ${garden.name} and ${pool.name}.`;
+---
+
+<BaseLayout title="Suites" description={description}>
+  <section class="suites-intro" aria-labelledby="suites-overview-heading">
+    <div class="wrap suites-intro__inner">
+      <div class="suites-intro__heading">
+        <p class="label">Room to Breathe</p>
+        <h1 id="suites-overview-heading" class="suites-intro__title">Two ways to stay.</h1>
+      </div>
+      <p class="suites-intro__note">
+        A garden at your door or a pool of your own. Two room types at an imagined retreat in Ubud.
+      </p>
+    </div>
+  </section>
+
+  <section class="suite-showcase" aria-labelledby="overview-garden-heading">
+    <div class="wrap suite-showcase__grid">
+      <div class="suite-showcase__media" data-reveal="media">
+        <MediaFigure
+          slot={garden.imageSlots[0]!}
+          ratio="16 / 10"
+          priority
+          sizes={showcaseImageSizes}
+          widths={[480, 640, 960, 1280, 1448]}
+        />
+      </div>
+
+      <div class="suite-showcase__body" data-reveal="group">
+        <div class="suite-showcase__intro">
+          <p class="label">One bedroom · Garden level</p>
+          <h2 id="overview-garden-heading">{garden.name}</h2>
+          <p class="suite-showcase__copy">
+            A single bedroom held close to the garden, with a private outdoor seat and the pool a
+            few steps beyond the screen.
+          </p>
+        </div>
+
+        <dl class="suite-showcase__meta">
+          <div>
+            <dt>Guests</dt>
+            <dd>Up to {garden.maxGuests}</dd>
+          </div>
+          <div>
+            <dt>Illustrative Rate</dt>
+            <dd>
+              <span>{formatIdr(garden.nightlyRateIdr)}</span>
+              <span class="suite-showcase__unit">per night</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Bedrooms</dt>
+            <dd>{garden.bedrooms}</dd>
+          </div>
+        </dl>
+
+        <div class="suite-showcase__actions">
+          <a class="button" href={buildInquiryHref(garden.id)}>Plan your stay</a>
+          <a class="text-link" href={buildStayHref(garden.slug)}>View {garden.name}</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="suite-showcase suite-showcase--stone suite-showcase--reverse" aria-labelledby="overview-pool-heading">
+    <div class="wrap suite-showcase__grid">
+      <div class="suite-showcase__body" data-reveal="group">
+        <div class="suite-showcase__intro">
+          <p class="label">Two bedrooms · Private pool</p>
+          <h2 id="overview-pool-heading">{pool.name}</h2>
+          <p class="suite-showcase__copy">
+            Two bedrooms opening onto a private pool, with a long pavilion for slow mornings and
+            late conversation.
+          </p>
+        </div>
+
+        <dl class="suite-showcase__meta">
+          <div>
+            <dt>Guests</dt>
+            <dd>Up to {pool.maxGuests}</dd>
+          </div>
+          <div>
+            <dt>Illustrative Rate</dt>
+            <dd>
+              <span>{formatIdr(pool.nightlyRateIdr)}</span>
+              <span class="suite-showcase__unit">per night</span>
+            </dd>
+          </div>
+          <div>
+            <dt>Bedrooms</dt>
+            <dd>{pool.bedrooms}</dd>
+          </div>
+        </dl>
+
+        <div class="suite-showcase__actions">
+          <a class="button" href={buildInquiryHref(pool.id)}>Plan your stay</a>
+          <a class="text-link" href={buildStayHref(pool.slug)}>View {pool.name}</a>
+        </div>
+      </div>
+
+      <div class="suite-showcase__media" data-reveal="media">
+        <MediaFigure
+          slot={pool.imageSlots[0]!}
+          ratio="16 / 10"
+          sizes={showcaseImageSizes}
+          widths={[480, 640, 960, 1280, 1672]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="suites-shared" aria-labelledby="shared-amenities-heading">
+    <div class="wrap suites-shared__grid" data-reveal="group">
+      <div class="suites-shared__col suites-shared__col--amenities">
+        <h2 id="shared-amenities-heading">In every room.</h2>
+        <ul class="suites-shared__list">
+          {sharedAmenities.map((item) => <li>{item}</li>)}
+        </ul>
+      </div>
+
+      <div class="suites-shared__col suites-shared__col--policy">
+        <h2>The shape of a stay.</h2>
+        <p class="suites-shared__sub">The planner includes one suite or residence per stay.</p>
+        <dl class="suites-shared__policy">
+          <div>
+            <dt>Minimum stay</dt>
+            <dd>{stayPolicy.minNights} nights</dd>
+          </div>
+          <div>
+            <dt>Maximum stay</dt>
+            <dd>{stayPolicy.maxNights} nights</dd>
+          </div>
+          <div>
+            <dt>Booking window</dt>
+            <dd>Up to {stayPolicy.maxAdvanceMonths} months ahead</dd>
+          </div>
+          <div>
+            <dt>Retreat size</dt>
+            <dd>{totalUnits} rooms total</dd>
+          </div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <div class="disclosures-strip">
+    <div class="wrap">
+      <DisclosureList keys={['noAvailability', 'noPersonalInformation']} />
+    </div>
+  </div>
+</BaseLayout>

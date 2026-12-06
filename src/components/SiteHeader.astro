@@ -1,0 +1,259 @@
+---
+/**
+ * SEREIN — site header.
+ *
+ * Two compositions share one navigation: the editorial bar used across the
+ * retreat pages, and the compact three-part bar for the stay planner. On
+ * narrow screens (and on the planner at every width) the same navigation
+ * becomes a full-viewport sheet. Focus containment, scroll lock, background
+ * inertness, Escape dismissal, resize cleanup and the no-JS fallback are the
+ * verified SER-VIS-002 behaviour, restyled for the current identity.
+ */
+import { SEREIN_CONFIG } from '../config/serein.config';
+
+interface Props {
+  currentPath: string;
+  overlay?: boolean;
+  /** Three-part editorial bar; its menu control appears below 960px. */
+  compact?: boolean;
+}
+
+const { currentPath, overlay = false, compact = false } = Astro.props;
+const brand = SEREIN_CONFIG.brand;
+
+const isCurrent = (href: string): boolean => {
+  if (href === '/') return currentPath === '/';
+  return currentPath === href || currentPath.startsWith(`${href}/`);
+};
+
+const isSuitesActive = isCurrent('/suites') || isCurrent('/stay');
+---
+
+<header
+  class:list={['site-header', compact && 'site-header--compact']}
+  data-overlay={String(overlay)}
+>
+  <div class="header__bar wrap">
+    {
+      compact ? (
+        <>
+          <div class="header__lead">
+            <a class="header__back" href="/" aria-label="Back to SEREIN">
+              <span aria-hidden="true">←</span>
+              <span class="header__back-label">Back to SEREIN</span>
+            </a>
+          </div>
+          <a class="wordmark" href="/">
+            <span class="wordmark__name">{brand.displayName}</span>
+          </a>
+          <div class="header__tools">
+            <span class="header__place">Ubud, Bali</span>
+            <button
+              class="nav-toggle"
+              type="button"
+              aria-expanded="false"
+              aria-controls="primary-nav"
+              hidden
+            >
+              <span class="nav-toggle__bars" aria-hidden="true" />
+              <span class="nav-toggle__label">Menu</span>
+            </button>
+          </div>
+        </>
+      ) : (
+        <>
+          <a class="wordmark" href="/">
+            <span class="wordmark__name">{brand.displayName}</span>
+          </a>
+          <button
+            class="nav-toggle"
+            type="button"
+            aria-expanded="false"
+            aria-controls="primary-nav"
+            hidden
+          >
+            <span class="nav-toggle__bars" aria-hidden="true" />
+            <span class="nav-toggle__label">Menu</span>
+          </button>
+        </>
+      )
+    }
+
+    <nav id="primary-nav" class="site-nav" aria-label="Primary">
+    <ul>
+      <li class="site-nav__item">
+        <a href="/" aria-current={isCurrent('/') ? 'page' : undefined}>The Retreat</a>
+      </li>
+      <li class="site-nav__item">
+        <a href="/suites" aria-current={isSuitesActive ? 'page' : undefined}>Suites</a>
+      </li>
+      <li class="site-nav__item">
+        <a href="/#experiences">Experience</a>
+      </li>
+      <li class="site-nav__cta-item">
+        <a class="nav-cta" href="/inquire" aria-current={isCurrent('/inquire') ? 'page' : undefined}>
+          Plan your stay
+        </a>
+      </li>
+    </ul>
+    <p class="site-nav__note">Ubud, Bali · a concept by ASTAWORKS</p>
+    </nav>
+  </div>
+</header>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const toggle = document.querySelector<HTMLButtonElement>('.nav-toggle');
+  const nav = document.getElementById('primary-nav');
+
+  if (header && toggle && nav) {
+    const label = toggle.querySelector<HTMLElement>('.nav-toggle__label');
+    const main = document.querySelector<HTMLElement>('main#main-content');
+    const footer = document.querySelector<HTMLElement>('footer');
+    const desktop = window.matchMedia('(min-width: 60em)');
+
+    // Progressive enhancement: without this script the navigation stays
+    // visible and the toggle stays hidden.
+    toggle.hidden = false;
+    nav.dataset.enhanced = 'true';
+
+    // The editorial bar is allowed to wrap when text is enlarged, so its real
+    // height can exceed the nominal token. Content offset and anchor padding
+    // follow the measured height rather than the fixed token.
+    const setHeaderHeight = (): void => {
+      document.documentElement.style.setProperty('--header-actual', `${header.offsetHeight}px`);
+    };
+    setHeaderHeight();
+    window.addEventListener('resize', setHeaderHeight);
+    document.fonts?.ready.then(setHeaderHeight).catch(() => undefined);
+    // Text-only zoom changes the bar height without firing `resize`.
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(setHeaderHeight).observe(header);
+    }
+
+    let open = false;
+    let scrollLocked = false;
+    let lockedScrollY = 0;
+
+    const setBackgroundInert = (inert: boolean): void => {
+      if (main) main.inert = inert;
+      if (footer) footer.inert = inert;
+    };
+
+    /**
+     * Lock without losing the position: fixing the body to the current scroll
+     * offset is the one technique that also holds on iOS Safari, where
+     * `overflow: hidden` on the body is ignored.
+     */
+    const lockScroll = (): void => {
+      if (scrollLocked) return;
+      lockedScrollY = window.scrollY;
+      scrollLocked = true;
+
+      const style = document.body.style;
+      style.position = 'fixed';
+      style.top = `-${lockedScrollY}px`;
+      style.left = '0';
+      style.right = '0';
+      style.width = '100%';
+    };
+
+    const unlockScroll = (): void => {
+      if (!scrollLocked) return;
+      scrollLocked = false;
+
+      const style = document.body.style;
+      style.position = '';
+      style.top = '';
+      style.left = '';
+      style.right = '';
+      style.width = '';
+
+      // Restore instantly: the stylesheet asks for smooth scrolling, which
+      // would otherwise animate the page back from the top.
+      const root = document.documentElement;
+      const previousBehavior = root.style.scrollBehavior;
+      root.style.scrollBehavior = 'auto';
+      window.scrollTo(0, lockedScrollY);
+      root.style.scrollBehavior = previousBehavior;
+    };
+
+    const focusableElements = (): HTMLElement[] =>
+      Array.from(
+        header.querySelectorAll<HTMLElement>(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])',
+        ),
+      ).filter((element) => element.offsetWidth > 0 || element.offsetHeight > 0);
+
+    const setOpen = (next: boolean, options: { restoreFocus?: boolean } = {}): void => {
+      const { restoreFocus = true } = options;
+      if (next === open) return;
+
+      open = next;
+      toggle.setAttribute('aria-expanded', String(open));
+      nav.dataset.open = String(open);
+      header.classList.toggle('is-menu-open', open);
+      if (label) label.textContent = open ? 'Close' : 'Menu';
+
+      if (open) {
+        lockScroll();
+        setBackgroundInert(true);
+        window.requestAnimationFrame(() => {
+          if (!open) return;
+          nav.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
+        });
+      } else {
+        unlockScroll();
+        setBackgroundInert(false);
+        if (restoreFocus) toggle.focus({ preventScroll: true });
+      }
+    };
+
+    // The markup ships closed; make the enhanced state explicit without
+    // running an entrance or focusing anything.
+    toggle.setAttribute('aria-expanded', 'false');
+    nav.dataset.open = 'false';
+
+    toggle.addEventListener('click', () => setOpen(!open));
+
+    document.addEventListener('keydown', (event) => {
+      if (!open) return;
+
+      if (event.key === 'Escape') {
+        event.preventDefault();
+        setOpen(false);
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = focusableElements();
+      if (focusable.length === 0) return;
+
+      // Some WebKit keyboard settings skip links during native Tab traversal.
+      // Keep each menu control reachable while the rest of the page is inert.
+      const activeIndex = focusable.findIndex((element) => element === document.activeElement);
+      const nextIndex = event.shiftKey
+        ? (activeIndex > 0 ? activeIndex - 1 : focusable.length - 1)
+        : (activeIndex + 1) % focusable.length;
+      event.preventDefault();
+      focusable[nextIndex]?.focus();
+    });
+
+    nav.addEventListener('click', (event) => {
+      if (!open) return;
+      if (!(event.target as HTMLElement).closest('a')) return;
+      // Close before the default navigation so same-page anchors can jump
+      // after the scroll lock is released.
+      setOpen(false, { restoreFocus: false });
+    });
+
+    const closeForDesktop = (): void => {
+      if (!desktop.matches) return;
+      if (open) setOpen(false, { restoreFocus: false });
+      if (document.activeElement === toggle) toggle.blur();
+    };
+
+    desktop.addEventListener('change', closeForDesktop);
+  }
+</script>

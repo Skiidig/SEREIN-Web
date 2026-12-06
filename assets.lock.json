@@ -1,0 +1,56 @@
+[
+  {
+    "id": "SER-IMG-001",
+    "file": "ser-img-001-arrival.png",
+    "sha256": "954c808996f51e7d1c0cf223c1b2acb5b288c89eeae1e6b7ff0a35bd1a242ab1",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-002",
+    "file": "ser-img-002-threshold.png",
+    "sha256": "01af2a952d7231b652cca7ef51e45bddb12e1d981f133877eab38edf6dc6778a",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-003",
+    "file": "ser-img-003-garden-suite.png",
+    "sha256": "aee0eb4c8cc5f88f5a95031d09f4b3040dd3211e00d9425f40379a937b4259ca",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-004",
+    "file": "ser-img-004-suite-detail.png",
+    "sha256": "c200625f0de3127b7388e40c33051e4cbc8a6637ccb07ba222cf38b065a0acbd",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-005",
+    "file": "ser-img-005-pool-residence.png",
+    "sha256": "bef8f321fd791215676fb6ff7dcb700bd672d9087d15e2233acc953f7f3b0507",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-006",
+    "file": "ser-img-006-residence-interior.png",
+    "sha256": "f8d35e0992367ca4e9caa11eabd63a5abb5871dfe8b1e89592c1cbb604e6cb4c",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-007-R1",
+    "file": "ser-img-007-beyond-the-retreat.jpg",
+    "sha256": "5dcd5c610388e60ddfc6234703dd4b8b5ee53aa08a849cc2537d437ad33fd3b8",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-008",
+    "file": "ser-img-008-daily-ritual.jpg",
+    "sha256": "1855287a06a5c6edd8b13cbfbdc59f0a21dfa45c7f18db29106c49033f2ae227",
+    "included": false
+  },
+  {
+    "id": "SER-IMG-009",
+    "file": "ser-img-009-material-light.jpg",
+    "sha256": "442b470efba355c9e0e9f721ba719b5daf2d58ba8661bcc9822cb9261fa24099",
+    "included": true
+  }
+]

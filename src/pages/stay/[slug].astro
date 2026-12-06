@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import MediaFigure from '../../components/MediaFigure.astro';
+import { SEREIN_CONFIG } from '../../config/serein.config';
+import type { AccommodationConfig } from '../../config/serein.config';
+import { formatIdr } from '../../lib/currency';
+import { buildInquiryHref, buildStayHref } from '../../lib/stay-params';
+
+export function getStaticPaths() {
+  return SEREIN_CONFIG.accommodations.map((accommodation) => ({
+    params: { slug: accommodation.slug },
+    props: { accommodation },
+  }));
+}
+
+interface Props {
+  accommodation: AccommodationConfig;
+}
+
+const { accommodation } = Astro.props;
+const alternative = SEREIN_CONFIG.accommodations.find((entry) => entry.id !== accommodation.id);
+const { stayPolicy, brand } = SEREIN_CONFIG;
+
+const isGarden = accommodation.id === 'garden-suite';
+const heroImageSizes = '(min-width: 1600px) 780px, (min-width: 960px) 56vw, calc(100vw - max(48px, 9vw))';
+
+const category = isGarden
+  ? {
+      label: 'One bedroom, garden side',
+      roomLabel: 'The suite',
+      roomHeading: 'A room held by the garden.',
+      roomCopy:
+        'A single bedroom with a garden outlook, a private place to sit outside, and the pool within a few steps. The suite is conceived for two guests.',
+      characteristicsHeading: 'What the suite holds.',
+      interiorCaption: 'Morning light, folded linen.',
+      imageWidths: [480, 640, 960, 1280, 1448],
+      interiorSizes: '(min-width: 1600px) 650px, (min-width: 960px) 48vw, 100vw',
+      interiorWidths: [400, 600, 900, 1122],
+    }
+  : {
+      label: 'Two bedrooms, pool side',
+      roomLabel: 'The residence',
+      roomHeading: 'Space to gather, room to retreat.',
+      roomCopy:
+        'Two bedrooms, a private pool and a long open pavilion for the hours between breakfast and dinner. The residence is conceived for up to four guests.',
+      characteristicsHeading: 'What the residence holds.',
+      interiorCaption: 'Open pavilion, afternoon light.',
+      imageWidths: [480, 640, 960, 1280, 1672],
+      interiorSizes: '(min-width: 1600px) 650px, (min-width: 960px) 48vw, 100vw',
+      interiorWidths: [640, 960, 1280, 1448],
+    };
+---
+
+<BaseLayout
+  title={accommodation.name}
+  description={`${accommodation.name} — ${accommodation.positioning} A fictional accommodation concept by ${brand.studio}.`}
+>
+  <section
+    class:list={['stay-hero', `stay-hero--${accommodation.id}`]}
+    aria-labelledby="stay-heading"
+  >
+    <div class="wrap stay-hero__grid">
+      <div class="stay-hero__copy">
+        <p class="label">{category.label}</p>
+        <h1 id="stay-heading" class="stay-hero__title">{accommodation.name}</h1>
+        <p class="stay-hero__positioning">{accommodation.positioning}</p>
+
+        <dl class="stay-meta">
+          <div>
+            <dt>Guests</dt>
+            <dd>Up to {accommodation.maxGuests}</dd>
+          </div>
+          <div>
+            <dt>Bedrooms</dt>
+            <dd>{accommodation.bedrooms}</dd>
+          </div>
+          <div>
+            <dt>Rate</dt>
+            <dd>
+              <span class="stay-meta__amount">{formatIdr(accommodation.nightlyRateIdr)}</span>
+              <span class="stay-meta__qualifier">per night, illustrative</span>
+            </dd>
+          </div>
+        </dl>
+
+        <div class="actions">
+          <a class="button" href={buildInquiryHref(accommodation.id)}>Plan your stay</a>
+          <a class="text-link" href="#room">See the room</a>
+        </div>
+      </div>
+
+      <div class="stay-hero__media">
+        <MediaFigure
+          slot={accommodation.imageSlots[0]!}
+          ratio="16 / 10"
+          sizes={heroImageSizes}
+          widths={category.imageWidths}
+          priority
+        />
+      </div>
+    </div>
+  </section>
+
+  <section
+    class:list={['stay-story', `stay-story--${accommodation.id}`]}
+    id="room"
+    aria-labelledby="room-heading"
+  >
+    <div class="wrap stay-story__grid">
+      <div class="stay-story__copy" data-reveal="group">
+        <p class="label">{category.roomLabel}</p>
+        <h2 id="room-heading" class="stay-story__title">{category.roomHeading}</h2>
+        <div class="body-copy">
+          <p>{category.roomCopy}</p>
+        </div>
+      </div>
+
+      <div class="stay-story__media" data-reveal="media">
+        <MediaFigure
+          slot={accommodation.imageSlots[1]!}
+          ratio="4 / 3"
+          sizes={category.interiorSizes}
+          widths={category.interiorWidths}
+          caption={category.interiorCaption}
+        />
+      </div>
+    </div>
+  </section>
+
+  <section class="stay-detail" aria-labelledby="characteristics-heading">
+    <div class="wrap">
+      <div class="stay-detail__grid" data-reveal="group">
+        <div class="stay-detail__col stay-detail__col--amenities">
+          <h2 id="characteristics-heading" class="stay-detail__title">
+            {category.characteristicsHeading}
+          </h2>
+          <ul class="amenities">
+            {accommodation.amenities.map((amenity) => <li>{amenity}</li>)}
+          </ul>
+        </div>
+
+        <div class="stay-detail__col stay-detail__col--policy">
+          <h2 class="stay-detail__title">The shape of a stay.</h2>
+          <dl class="policy-list">
+            <div>
+              <dt>Minimum stay</dt>
+              <dd>{stayPolicy.minNights} nights</dd>
+            </div>
+            <div>
+              <dt>Maximum stay</dt>
+              <dd>{stayPolicy.maxNights} nights</dd>
+            </div>
+            <div>
+              <dt>Booking window</dt>
+              <dd>Up to {stayPolicy.maxAdvanceMonths} months ahead</dd>
+            </div>
+          </dl>
+        </div>
+      </div>
+
+      <div class="stay-detail__foot">
+        <div class="stay-detail__links">
+          {
+            alternative && (
+              <a class="text-link" href={buildStayHref(alternative.slug)}>
+                Compare the {alternative.name}
+              </a>
+            )
+          }
+          <a class="text-link text-link--quiet" href="/suites">All suites</a>
+        </div>
+        <p class="stay-detail__disclosure">
+          Availability is not checked. This demonstration collects no personal information.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

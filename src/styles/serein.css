@@ -1,0 +1,25 @@
+/* ==========================================================================
+   SEREIN — visual system entry
+   --------------------------------------------------------------------------
+   SER-VIS-003. Nocturne Sanctuary reference integration.
+
+   Load order is the cascade contract:
+     1. fonts          local WOFF2 faces
+     2. tokens         owner palette, type scale, structure
+     3. base           reset, typography, shared primitives
+     4. header/footer  the persistent shell
+     5. home           homepage composition
+     6. stay           accommodation detail template
+     7. planner        curated stay planner
+   ========================================================================== */
+
+@import './fonts.css';
+@import './tokens.css';
+@import './base.css';
+@import './header.css';
+@import './footer.css';
+@import './home.css';
+@import './suites.css';
+@import './stay.css';
+@import './planner.css';
+@import './motion.css';

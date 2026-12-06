@@ -1,0 +1,421 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import MediaFigure from '../components/MediaFigure.astro';
+import { SEREIN_CONFIG } from '../config/serein.config';
+import { formatIdr } from '../lib/currency';
+import { buildInquiryHref, buildStayHref } from '../lib/stay-params';
+
+const { brand, accommodations, stayPolicy, preferences, disclosures } = SEREIN_CONFIG;
+const garden = accommodations.find((entry) => entry.id === 'garden-suite')!;
+const pool = accommodations.find((entry) => entry.id === 'pool-residence')!;
+
+const description =
+  'SEREIN is a fictional boutique retreat concept by ASTAWORKS, imagined in the Ubud region of Bali: two places to stay, illustrative rates and a practical stay planner.';
+---
+
+<BaseLayout
+  title={brand.tagline}
+  metaTitle="SEREIN — A quieter way to stay."
+  description={description}
+  overlayHeader
+>
+  <!-- 1. Arrival — full-bleed architecture, editorial copy bottom-left. -->
+  <section class="arrival" aria-labelledby="arrival-title">
+    <MediaFigure
+      slot="SER-IMG-001"
+      class="arrival__media"
+      sizes="100vw"
+      widths={[640, 960, 1280, 1672]}
+      priority
+    />
+    <div class="arrival__scrim" aria-hidden="true"></div>
+
+    <div class="arrival__inner wrap">
+      <div class="arrival__copy" data-arrival-copy>
+        <h1 id="arrival-title" class="arrival__title">{brand.tagline}</h1>
+        <p class="arrival__lede">
+          A small retreat of stone, teak and shade in Ubud, held between the garden and the pool.
+          Choose a garden suite or a residence with a private pool.
+        </p>
+        <div class="arrival__actions">
+          <a class="button button--inverse" href="#suites">Explore Suites</a>
+          <a class="arrival__scroll" href="#retreat" aria-label="Scroll to The Retreat">
+            <span>Scroll</span>
+            <svg width="12" height="28" viewBox="0 0 12 28" fill="none" aria-hidden="true">
+              <line x1="6" y1="0" x2="6" y2="26" stroke="currentColor" stroke-width="1"></line>
+              <polyline
+                points="2,22 6,26 10,22"
+                stroke="currentColor"
+                stroke-width="1"
+                fill="none"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. The Retreat — text, quotation and a wider 4:3 threshold. -->
+  <section class="retreat band" id="retreat" aria-labelledby="retreat-title">
+    <div class="wrap retreat__grid">
+      <div class="retreat__copy" data-reveal="group">
+        <p class="label">The Retreat</p>
+        <h2 id="retreat-title">Life, at a gentler pace.</h2>
+        <div class="body-copy retreat__body">
+          <p>
+            SEREIN is imagined as a house of eight rooms, built low among mature trees and left
+            open to the weather. Limestone holds the heat of the day; teak softens every edge;
+            water does the rest.
+          </p>
+        </div>
+        <blockquote class="retreat__quote">
+          <p>“The loudest thing here is the water.”</p>
+        </blockquote>
+      </div>
+
+      <div class="retreat__media" data-reveal="media" style="--reveal-delay: 80ms;">
+        <MediaFigure
+          slot="SER-IMG-002"
+          ratio="4 / 3"
+          sizes="(min-width: 960px) min(44vw, 560px), 100vw"
+          widths={[480, 720, 960, 1122]}
+        />
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. Accommodation — stone band with an accessible suite switcher. -->
+  <section class="suites band band--stone" id="suites" aria-labelledby="suites-title">
+    <div class="wrap suites__inner">
+      <div class="suite-tabs" data-suite-tabs>
+        <div class="suites__head">
+          <div class="suites__heading" data-reveal="group">
+            <p class="label">Room to Breathe</p>
+            <h2 id="suites-title">Two ways to stay.</h2>
+            <a class="text-link suites__overview-link" href="/suites">Compare all suites</a>
+          </div>
+
+          <div role="tablist" aria-label="Suites" class="suite-tabs__list">
+            <button
+              type="button"
+              role="tab"
+              id="tab-garden"
+              class="suite-tab"
+              aria-controls="panel-garden"
+              aria-selected="true"
+              tabindex="0"
+              data-suite-tab="garden">Garden Suite</button>
+            <button
+              type="button"
+              role="tab"
+              id="tab-pool"
+              class="suite-tab"
+              aria-controls="panel-pool"
+              aria-selected="false"
+              tabindex="-1"
+              data-suite-tab="pool">Pool Residence</button>
+          </div>
+        </div>
+
+        <div
+          class="suite-panel"
+          id="panel-garden"
+          role="tabpanel"
+          aria-labelledby="tab-garden"
+          tabindex="0"
+          data-suite-panel="garden"
+          data-active="true"
+        >
+          <div class="suite-panel__media">
+            <MediaFigure
+              slot="SER-IMG-003"
+              ratio="16 / 10"
+              sizes="(min-width: 960px) min(56vw, 700px), 100vw"
+              widths={[480, 720, 960, 1280, 1448]}
+            />
+          </div>
+
+          <div class="suite-panel__body">
+            <div class="suite-panel__intro">
+              <p class="label">One bedroom · Garden level</p>
+              <h3>{garden.name}</h3>
+              <p class="suite-panel__text">
+                A single bedroom held close to the garden, with a private outdoor seat and the pool
+                a few steps beyond the screen.
+              </p>
+            </div>
+
+            <dl class="suite-facts">
+              <div>
+                <dt>Guests</dt>
+                <dd>Up to {garden.maxGuests}</dd>
+              </div>
+              <div>
+                <dt>Rate</dt>
+                <dd><span class="suite-facts__amount">{formatIdr(garden.nightlyRateIdr)}</span> <span class="suite-facts__unit">/ night</span></dd>
+              </div>
+              <div>
+                <dt>Bedrooms</dt>
+                <dd>{garden.bedrooms}</dd>
+              </div>
+            </dl>
+
+            <div class="suite-panel__actions">
+              <div class="suite-panel__primary">
+                <a class="button" href={buildInquiryHref(garden.id)}>Plan your stay</a>
+                <span class="suite-panel__rate-note">Illustrative rate only.</span>
+              </div>
+              <div class="suite-panel__links">
+                <a class="text-link" href={buildStayHref(garden.slug)}>View the {garden.name}</a>
+                <button
+                  type="button"
+                  class="suite-jump"
+                  data-suite-jump="pool">Next: {pool.name} →</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div
+          class="suite-panel"
+          id="panel-pool"
+          role="tabpanel"
+          aria-labelledby="tab-pool"
+          tabindex="0"
+          data-suite-panel="pool"
+          data-active="false"
+        >
+          <div class="suite-panel__media">
+            <MediaFigure
+              slot="SER-IMG-005"
+              ratio="16 / 10"
+              sizes="(min-width: 960px) min(56vw, 700px), 100vw"
+              widths={[480, 720, 960, 1280, 1672]}
+            />
+          </div>
+
+          <div class="suite-panel__body">
+            <div class="suite-panel__intro">
+              <p class="label">Two bedrooms · Private pool</p>
+              <h3>{pool.name}</h3>
+              <p class="suite-panel__text">
+                Two bedrooms opening onto a private pool, with a long pavilion for slow mornings
+                and late conversation.
+              </p>
+            </div>
+
+            <dl class="suite-facts">
+              <div>
+                <dt>Guests</dt>
+                <dd>Up to {pool.maxGuests}</dd>
+              </div>
+              <div>
+                <dt>Rate</dt>
+                <dd><span class="suite-facts__amount">{formatIdr(pool.nightlyRateIdr)}</span> <span class="suite-facts__unit">/ night</span></dd>
+              </div>
+              <div>
+                <dt>Bedrooms</dt>
+                <dd>{pool.bedrooms}</dd>
+              </div>
+            </dl>
+
+            <div class="suite-panel__actions">
+              <div class="suite-panel__primary">
+                <a class="button" href={buildInquiryHref(pool.id)}>Plan your stay</a>
+                <span class="suite-panel__rate-note">Illustrative rate only.</span>
+              </div>
+              <div class="suite-panel__links">
+                <a class="text-link" href={buildStayHref(pool.slug)}>View the {pool.name}</a>
+                <button
+                  type="button"
+                  class="suite-jump"
+                  data-suite-jump="garden">← Previous: {garden.name}</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. Material & Atmosphere — canopy contrast, diptych and four facts. -->
+  <section class="material band band--canopy" id="material" aria-labelledby="material-title">
+    <div class="wrap material__inner">
+      <div class="material__head" data-reveal="group">
+        <div class="material__title">
+          <p class="label label--inverse">Material &amp; Atmosphere</p>
+          <h2 id="material-title">Made of quiet moments.</h2>
+        </div>
+        <div class="material__intro body-copy">
+          <p>
+            Limestone holds the afternoon heat. Rain silvers the teak, and basalt stays cool underfoot.
+            The linen is washed soft.
+          </p>
+        </div>
+      </div>
+
+      <div class="material__figures" data-reveal="media">
+        <MediaFigure
+          slot="SER-IMG-009"
+          ratio="4 / 3"
+          sizes="(min-width: 768px) 46vw, 100vw"
+          widths={[480, 720, 960, 1200]}
+          credit
+          caption="Limestone and afternoon leaf shadow, photographed in Sydney — not a SEREIN location."
+        />
+        <MediaFigure
+          slot="SER-IMG-004"
+          ratio="4 / 3"
+          sizes="(min-width: 768px) 46vw, 100vw"
+          widths={[480, 720, 960, 1122]}
+          caption="Teak, limestone, folded linen."
+        />
+      </div>
+
+      <div class="material__facts">
+        <div>
+          <h3>Limestone</h3>
+          <p>Porous, warm</p>
+        </div>
+        <div>
+          <h3>Teak</h3>
+          <p>Weathered by rain</p>
+        </div>
+        <div>
+          <h3>Basalt</h3>
+          <p>Cool underfoot</p>
+        </div>
+        <div>
+          <h3>Linen</h3>
+          <p>Washed soft</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Beyond & Ritual — one continuous editorial composition. -->
+  <div class="sequence" id="experiences">
+    <section class="experience band" id="beyond" aria-labelledby="beyond-title">
+      <div class="wrap experience__grid">
+        <div class="experience__primary" data-reveal="group">
+          <p class="label">Beyond &amp; Ritual</p>
+          <h2 id="beyond-title">The island, unhurried.</h2>
+          <div class="body-copy experience__body">
+            <p>
+              Morning mist settles over the rice terraces around Ubud. Narrow roads give way to
+              footpaths among the fields.
+            </p>
+          </div>
+
+          <div class="experience__landscape">
+            <MediaFigure
+              slot="SER-IMG-007"
+              ratio="16 / 9"
+              sizes="(min-width: 960px) min(56vw, 720px), 100vw"
+              widths={[480, 720, 960, 1024]}
+            />
+            <p class="experience__caption">
+              <span>
+                Generated landscape illustration inspired by Ubud.
+              </span>
+            </p>
+          </div>
+        </div>
+
+        <div class="experience__ritual" id="ritual" data-reveal="media" style="--reveal-delay: 90ms;">
+          <MediaFigure
+            slot="SER-IMG-008"
+            ratio="3 / 4"
+            sizes="(min-width: 960px) min(32vw, 440px), 100vw"
+            widths={[400, 600, 900, 1200]}
+            credit
+          />
+          <h3>The pleasure of doing less.</h3>
+          <p class="eyebrow-note">
+            Nothing here is a service: no food, drink or wellness is offered or arranged.
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- 6. Good to Know — split editorial FAQ and the closing action. -->
+  <section class="good-to-know band" id="good-to-know" aria-labelledby="good-title">
+    <div class="wrap good-to-know__grid">
+      <div class="good-to-know__aside" data-reveal="group">
+        <div class="good-to-know__lead">
+          <p class="label">Good to Know</p>
+          <h2 id="good-title">Before you book.</h2>
+          <p class="good-to-know__summary">
+            Accommodation, stay lengths, rates and how the planner works.
+          </p>
+        </div>
+
+        <div class="good-to-know__action">
+          <a class="button" href="/inquire">Plan your stay</a>
+          <p class="good-to-know__note">Ubud, Bali</p>
+        </div>
+      </div>
+
+      <div class="accordion" data-reveal="group" style="--reveal-delay: 80ms;">
+        <details name="good-to-know" open>
+          <summary>Length of stay</summary>
+          <div class="accordion__body">
+            <p>
+              Stays run from {stayPolicy.minNights} to {stayPolicy.maxNights} nights, one suite per stay.
+            </p>
+          </div>
+        </details>
+        <details name="good-to-know">
+          <summary>When you can arrive</summary>
+          <div class="accordion__body">
+            <p>
+              Check-in can be any date from today up to {stayPolicy.maxAdvanceMonths} months ahead,
+              in Bali time. Availability is not checked.
+            </p>
+          </div>
+        </details>
+        <details name="good-to-know">
+          <summary>Rates and payment</summary>
+          <div class="accordion__body">
+            <p>{disclosures.illustrativePricing}{' '}{disclosures.taxesNotIncluded}</p>
+            <p>No payment is taken.</p>
+          </div>
+        </details>
+        <details name="good-to-know">
+          <summary>Optional preferences</summary>
+          <div class="accordion__body">
+            <p>
+              Four non-personal preferences can be noted for the planner:{' '}
+              {preferences.map((preference) => preference.label).join(', ')}. They do not change the
+              estimate.
+            </p>
+            <p>{disclosures.preferencesIllustrative}</p>
+          </div>
+        </details>
+        <details name="good-to-know">
+          <summary>Privacy</summary>
+          <div class="accordion__body">
+            <p>{disclosures.noPersonalInformation}</p>
+            <p>{disclosures.noReservation}</p>
+          </div>
+        </details>
+        <details name="good-to-know">
+          <summary>What this is</summary>
+          <div class="accordion__body">
+            <p>{disclosures.concept}</p>
+            <p>
+              Property imagery is generated and illustrative. Licensed photographs are credited
+              where they appear.
+            </p>
+          </div>
+        </details>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import '../scripts/accordion';
+  import '../scripts/suite-tabs';
+</script>

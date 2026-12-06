@@ -1,0 +1,114 @@
+---
+/**
+ * SEREIN — footer.
+ *
+ * Compact asymmetric editorial columns (5 : 2 : 2 : 3), one line of
+ * photography credits, a single concept paragraph and the studio line. Every
+ * link resolves to a real route or anchor. No address, telephone number,
+ * social account, newsletter or operating-hours claim is invented here.
+ */
+import { SEREIN_CONFIG } from '../config/serein.config';
+import { buildStayHref } from '../lib/stay-params';
+
+interface Props {
+  /** Thin closing bar used by the stay planner, matching its reference. */
+  compact?: boolean;
+}
+
+const { compact = false } = Astro.props;
+const brand = SEREIN_CONFIG.brand;
+const { disclosures, stayPolicy } = SEREIN_CONFIG;
+
+const stays = SEREIN_CONFIG.accommodations.map((accommodation) => ({
+  href: buildStayHref(accommodation.slug),
+  label: accommodation.name,
+}));
+
+/**
+ * Licensed supporting photography. Mirrors the attribution records in
+ * SER-ASSET-MANIFEST: the generated property imagery carries no third-party
+ * credit, and the licensed frames are never presented as SEREIN itself.
+ */
+const credits = [
+  {
+    subject: 'Coffee',
+    author: 'Cup of Couple',
+    platform: 'Pexels',
+    href: 'https://www.pexels.com/photo/a-cup-of-coffee-on-a-wooden-table-7657874/',
+  },
+  {
+    subject: 'Tree shadow',
+    author: 'Dominic Kurniawan Suryaputra',
+    platform: 'Unsplash',
+    href: 'https://unsplash.com/photos/the-shadow-of-a-tree-on-a-wall-wra2W92ZiCI',
+  },
+];
+---
+
+<footer class:list={['site-footer', compact && 'site-footer--compact']}>
+  {
+    compact ? (
+      <div class="wrap site-footer__bar">
+        <span>© {brand.studio} · {brand.conceptLabel}</span>
+        <span>Ubud, Bali · imagined</span>
+      </div>
+    ) : (
+      <div class="wrap">
+        <div class="site-footer__top">
+          <div class="site-footer__brand">
+            <p class="footer-wordmark">{brand.displayName}</p>
+            <p class="footer-tagline">
+              An eight-room architectural retreat, imagined in Ubud, Bali.
+            </p>
+          </div>
+
+          <nav class="site-footer__nav site-footer__nav--explore" aria-label="Explore">
+            <h2>Explore</h2>
+            <ul>
+              <li><a href="/">The Retreat</a></li>
+              <li><a href="/#experiences">Experience</a></li>
+              <li><a href="/#good-to-know">Good to Know</a></li>
+            </ul>
+          </nav>
+
+          <nav class="site-footer__nav site-footer__nav--suites" aria-label="Suites">
+            <h2>Suites</h2>
+            <ul>
+              {
+                stays.map((stay) => (
+                  <li>
+                    <a href={stay.href}>{stay.label}</a>
+                  </li>
+                ))
+              }
+              <li><a href="/inquire">Plan your stay</a></li>
+            </ul>
+          </nav>
+
+          <div class="site-footer__details">
+            <h2>Stay Details</h2>
+            <p class="detail-strong">Stays of {stayPolicy.minNights}–{stayPolicy.maxNights} nights</p>
+          </div>
+        </div>
+
+        <p class="site-footer__credit-line">
+          <span class="site-footer__credit-label">Photography credits —</span>
+          <span class="site-footer__credit-list">
+            {
+              credits.map((credit) => (
+                <a href={credit.href} rel="noopener noreferrer" target="_blank">
+                  {credit.subject}, {credit.author} ({credit.platform})
+                </a>
+              ))
+            }
+          </span>
+        </p>
+
+        <div class="site-footer__bottom">
+          <span>© {brand.studio} · {brand.conceptLabel}</span>
+          <span class="site-footer__summary">{disclosures.footerSummary}</span>
+        </div>
+      </div>
+    )
+  }
+</footer>

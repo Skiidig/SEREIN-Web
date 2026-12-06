@@ -1,0 +1,160 @@
+/* ==========================================================================
+   SEREIN — restrained editorial motion system
+   --------------------------------------------------------------------------
+   SER-VIS-003-F2. Pure CSS + IntersectionObserver.
+   - Hero image and essential content are never gated by opacity: 0.
+   - Arrival animations use `backwards` fill mode so zero CSSAnimation
+     entries linger in document.getAnimations() after settle.
+   - Scroll reveals only apply hidden pre-state to elements marked
+     `data-reveal-state="pending"` by motion.ts (no-JS and reduced-motion
+     stay 100% visible).
+   ========================================================================== */
+
+@keyframes serein-rise-visible {
+  from {
+    transform: translateY(16px);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+@keyframes serein-panel-media {
+  from {
+    opacity: 0.25;
+    transform: scale(1.015);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes serein-accordion-open {
+  from {
+    opacity: 0.01;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes serein-state-in {
+  from {
+    opacity: 0.01;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  /* ---- Arrival & secondary page-intro choreography --------------------- */
+  html.js .arrival__title {
+    animation: serein-rise-visible 640ms var(--ease-luxury) backwards;
+  }
+
+  html.js .arrival__lede {
+    animation: serein-rise-visible 460ms var(--ease-luxury) 70ms backwards;
+  }
+
+  html.js .arrival__actions {
+    animation: serein-rise-visible 480ms var(--ease-luxury) backwards;
+  }
+
+  html.js .suites-intro__title,
+  html.js .stay-hero__title,
+  html.js .planner-intro__title {
+    animation: serein-rise-visible 560ms var(--ease-luxury) backwards;
+  }
+
+  html.js .suites-intro__note,
+  html.js .stay-hero__positioning,
+  html.js .planner-intro__note {
+    animation: serein-rise-visible 460ms var(--ease-luxury) 60ms backwards;
+  }
+
+  /* ---- Selective editorial scroll reveals (one-shot) ------------------- */
+  html.js [data-reveal='group'][data-reveal-state='pending'] {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  html.js [data-reveal='group'][data-reveal-state='visible'] {
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--dur-reveal) var(--ease-luxury) var(--reveal-delay, 0ms),
+      transform var(--dur-reveal) var(--ease-luxury) var(--reveal-delay, 0ms);
+  }
+
+  html.js [data-reveal='media'][data-reveal-state='pending'] .media__frame {
+    clip-path: inset(0 0 8% 0);
+  }
+
+  html.js [data-reveal='media'][data-reveal-state='pending'] .media__frame img {
+    transform: scale(1.03);
+  }
+
+  html.js [data-reveal='media'][data-reveal-state='visible'] .media__frame {
+    clip-path: inset(0 0 0 0);
+    transition: clip-path 680ms var(--ease-luxury) var(--reveal-delay, 0ms);
+  }
+
+  html.js [data-reveal='media'][data-reveal-state='visible'] .media__frame img {
+    transform: scale(1);
+    transition: transform 680ms var(--ease-luxury) var(--reveal-delay, 0ms);
+  }
+
+  /* ---- Suite switcher transition --------------------------------------- */
+  .suite-panel.is-entering .suite-panel__media {
+    animation: serein-panel-media 320ms var(--ease-luxury) backwards;
+  }
+
+  /* ---- Micro-interactions & state transitions -------------------------- */
+  .arrival__scroll svg {
+    transition: transform var(--dur-ui) var(--ease-out);
+  }
+
+  .arrival__scroll:hover svg,
+  .arrival__scroll:focus-visible svg {
+    transform: translateY(3px);
+  }
+
+  .button {
+    transition:
+      background-color var(--dur-ui) var(--ease-out),
+      color var(--dur-ui) var(--ease-out),
+      border-color var(--dur-ui) var(--ease-out),
+      transform 120ms var(--ease-out);
+  }
+
+  .button:active {
+    transform: translateY(1px);
+  }
+
+  .accordion details[open] .accordion__body {
+    animation: serein-accordion-open 260ms var(--ease-luxury) backwards;
+  }
+
+  .estimate:not([hidden]),
+  .summary-media__panel:not([hidden]) {
+    animation: serein-state-in 240ms var(--ease-luxury) backwards;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  [data-reveal],
+  [data-reveal] .media__frame,
+  [data-reveal] .media__frame img {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+}
